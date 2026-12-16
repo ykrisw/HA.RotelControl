@@ -22,8 +22,10 @@ def _schema(values):
     return probatio.Schema(
         {
             probatio.Required(CONF_HOST): selector.TextSelector(),
-            probatio.Required(CONF_PORT): selector.NumberSelector(
-                selector.NumberSelectorConfig(min=1, max=65535, mode="box")
+            # HA initializes a number selector with its minimum even without a
+            # schema default. A numeric text field starts blank instead.
+            probatio.Required(CONF_PORT): selector.TextSelector(
+                selector.TextSelectorConfig(type=selector.TextSelectorType.NUMBER)
             ),
             probatio.Required(
                 CONF_MAX_VOLUME, default=values[CONF_MAX_VOLUME]
@@ -50,12 +52,22 @@ async def _validate(hass, values, current=None):
     except ValueError:
         errors[CONF_HOST] = "invalid_ip"
 
-    for key, upper in ((CONF_PORT, 65535), (CONF_MAX_VOLUME, MAX_VOLUME)):
-        number = values[key]
-        if not 1 <= number <= upper or number % 1:
-            errors[key] = "invalid_number"
-        else:
-            values[key] = int(number)
+    port = values[CONF_PORT].strip()
+    if (
+        not port.isascii()
+        or not port.isdecimal()
+        or len(port) > 5
+        or not 1 <= int(port) <= 65535
+    ):
+        errors[CONF_PORT] = "invalid_number"
+    else:
+        values[CONF_PORT] = int(port)
+
+    maximum = values[CONF_MAX_VOLUME]
+    if not 1 <= maximum <= MAX_VOLUME or maximum % 1:
+        errors[CONF_MAX_VOLUME] = "invalid_number"
+    else:
+        values[CONF_MAX_VOLUME] = int(maximum)
     if errors:
         return errors
 
@@ -90,9 +102,9 @@ class RotelConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input=None):
         errors = {}
         if user_input is not None:
-            user_input = dict(user_input)
-            if not (errors := await _validate(self.hass, user_input)):
-                return self.async_create_entry(title="ROTEL", data=user_input)
+            settings = dict(user_input)
+            if not (errors := await _validate(self.hass, settings)):
+                return self.async_create_entry(title="ROTEL", data=settings)
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
@@ -113,15 +125,14 @@ class RotelOptionsFlow(config_entries.OptionsFlowWithReload):
         values = DEFAULTS | self.config_entry.data | self.config_entry.options
         errors = {}
         if user_input is not None:
-            user_input = dict(user_input)
-            if not (
-                errors := await _validate(self.hass, user_input, self.config_entry)
-            ):
-                return self.async_create_entry(title="", data=user_input)
+            settings = dict(user_input)
+            if not (errors := await _validate(self.hass, settings, self.config_entry)):
+                return self.async_create_entry(title="", data=settings)
+        suggestions = values | {CONF_PORT: str(values[CONF_PORT])}
         return self.async_show_form(
             step_id="init",
             data_schema=self.add_suggested_values_to_schema(
-                _schema(values), user_input or values
+                _schema(values), user_input or suggestions
             ),
             errors=errors,
         )

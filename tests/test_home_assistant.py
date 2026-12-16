@@ -148,7 +148,7 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIs(fields["show_sidebar"].default(), True)
                 settings = {
                     "host": "127.0.0.1",
-                    "port": simulator.port,
+                    "port": str(simulator.port),
                     "max_volume": 3,
                     "create_panel": True,
                     "show_sidebar": True,
@@ -157,6 +157,11 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     flow["flow_id"], settings | {"host": "invalid"}
                 )
                 self.assertEqual(invalid["errors"], {"host": "invalid_ip"})
+                for invalid_port in ("", "0", "65536", "1.5"):
+                    invalid = await hass.config_entries.flow.async_configure(
+                        flow["flow_id"], settings | {"port": invalid_port}
+                    )
+                    self.assertEqual(invalid["errors"], {"port": "invalid_number"})
                 simulator.ignored_queries.add("power")
                 unreachable = await hass.config_entries.flow.async_configure(
                     flow["flow_id"], settings
