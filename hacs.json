@@ -1,4 +1,6 @@
 {
   "name": "HA.RotelControl",
-  "homeassistant": "2026.12.2"
+  "homeassistant": "2026.12.2",
+  "zip_release": true,
+  "filename": "HA.RotelControl 1.1.0.zip"
 }
