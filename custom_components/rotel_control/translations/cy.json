@@ -9,7 +9,8 @@
           "port": "Porth TCP",
           "max_volume": "Lefel sain uchaf (1–96)",
           "create_panel": "Creu’r panel rheoli’n awtomatig",
-          "show_sidebar": "Dangos y panel ym mar ochr Home Assistant"
+          "show_sidebar": "Dangos y panel ym mar ochr Home Assistant",
+          "panel_title": "Enw'r panel yn y bar ochr"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Porth TCP",
           "max_volume": "Lefel sain uchaf (1–96)",
           "create_panel": "Creu’r panel rheoli’n awtomatig",
-          "show_sidebar": "Dangos y panel ym mar ochr Home Assistant"
+          "show_sidebar": "Dangos y panel ym mar ochr Home Assistant",
+          "panel_title": "Enw'r panel yn y bar ochr"
         }
       }
     },

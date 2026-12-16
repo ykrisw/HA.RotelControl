@@ -9,7 +9,8 @@
           "port": "TCP-pordo",
           "max_volume": "Maksimuma laŭteco (1–96)",
           "create_panel": "Aŭtomate krei la regpanelon",
-          "show_sidebar": "Montri la panelon en la flanka breto de Home Assistant"
+          "show_sidebar": "Montri la panelon en la flanka breto de Home Assistant",
+          "panel_title": "Nomo de la panelo en la flanka breto"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-pordo",
           "max_volume": "Maksimuma laŭteco (1–96)",
           "create_panel": "Aŭtomate krei la regpanelon",
-          "show_sidebar": "Montri la panelon en la flanka breto de Home Assistant"
+          "show_sidebar": "Montri la panelon en la flanka breto de Home Assistant",
+          "panel_title": "Nomo de la panelo en la flanka breto"
         }
       }
     },

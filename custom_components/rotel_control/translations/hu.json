@@ -9,7 +9,8 @@
           "port": "TCP-port",
           "max_volume": "Legnagyobb hangerő (1–96)",
           "create_panel": "A vezérlőpanel automatikus létrehozása",
-          "show_sidebar": "A panel megjelenítése a Home Assistant oldalsávján"
+          "show_sidebar": "A panel megjelenítése a Home Assistant oldalsávján",
+          "panel_title": "A panel neve az oldalsávban"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-port",
           "max_volume": "Legnagyobb hangerő (1–96)",
           "create_panel": "A vezérlőpanel automatikus létrehozása",
-          "show_sidebar": "A panel megjelenítése a Home Assistant oldalsávján"
+          "show_sidebar": "A panel megjelenítése a Home Assistant oldalsávján",
+          "panel_title": "A panel neve az oldalsávban"
         }
       }
     },

@@ -9,7 +9,8 @@
           "port": "Porta TCP",
           "max_volume": "Volumi maksimal (1–96)",
           "create_panel": "Krijo automatikisht panelin e kontrollit",
-          "show_sidebar": "Shfaq panelin në shiritin anësor të Home Assistant"
+          "show_sidebar": "Shfaq panelin në shiritin anësor të Home Assistant",
+          "panel_title": "Emri i panelit në shiritin anësor"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Porta TCP",
           "max_volume": "Volumi maksimal (1–96)",
           "create_panel": "Krijo automatikisht panelin e kontrollit",
-          "show_sidebar": "Shfaq panelin në shiritin anësor të Home Assistant"
+          "show_sidebar": "Shfaq panelin në shiritin anësor të Home Assistant",
+          "panel_title": "Emri i panelit në shiritin anësor"
         }
       }
     },

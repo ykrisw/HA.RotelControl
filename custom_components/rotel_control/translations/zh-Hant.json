@@ -9,7 +9,8 @@
           "port": "TCP 連接埠",
           "max_volume": "最大音量 (1–96)",
           "create_panel": "自動建立控制面板",
-          "show_sidebar": "在 Home Assistant 側邊欄顯示面板"
+          "show_sidebar": "在 Home Assistant 側邊欄顯示面板",
+          "panel_title": "側邊欄中的面板名稱"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP 連接埠",
           "max_volume": "最大音量 (1–96)",
           "create_panel": "自動建立控制面板",
-          "show_sidebar": "在 Home Assistant 側邊欄顯示面板"
+          "show_sidebar": "在 Home Assistant 側邊欄顯示面板",
+          "panel_title": "側邊欄中的面板名稱"
         }
       }
     },

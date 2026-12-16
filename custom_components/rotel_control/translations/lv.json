@@ -9,7 +9,8 @@
           "port": "TCP ports",
           "max_volume": "Maksimālais skaļums (1–96)",
           "create_panel": "Automātiski izveidot vadības paneli",
-          "show_sidebar": "Rādīt paneli Home Assistant sānjoslā"
+          "show_sidebar": "Rādīt paneli Home Assistant sānjoslā",
+          "panel_title": "Paneļa nosaukums sānjoslā"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP ports",
           "max_volume": "Maksimālais skaļums (1–96)",
           "create_panel": "Automātiski izveidot vadības paneli",
-          "show_sidebar": "Rādīt paneli Home Assistant sānjoslā"
+          "show_sidebar": "Rādīt paneli Home Assistant sānjoslā",
+          "panel_title": "Paneļa nosaukums sānjoslā"
         }
       }
     },

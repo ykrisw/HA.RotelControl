@@ -9,7 +9,8 @@
           "port": "TCP-Port",
           "max_volume": "Maximali Luutstärchi (1–96)",
           "create_panel": "Bedienfäld automatisch erstelle",
-          "show_sidebar": "Bedienfäld i de Siitelischte vo Home Assistant aazeige"
+          "show_sidebar": "Bedienfäld i de Siitelischte vo Home Assistant aazeige",
+          "panel_title": "Panelname i de Siiteleischte"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-Port",
           "max_volume": "Maximali Luutstärchi (1–96)",
           "create_panel": "Bedienfäld automatisch erstelle",
-          "show_sidebar": "Bedienfäld i de Siitelischte vo Home Assistant aazeige"
+          "show_sidebar": "Bedienfäld i de Siitelischte vo Home Assistant aazeige",
+          "panel_title": "Panelname i de Siiteleischte"
         }
       }
     },

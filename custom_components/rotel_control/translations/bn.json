@@ -9,7 +9,8 @@
           "port": "TCP পোর্ট",
           "max_volume": "সর্বোচ্চ ভলিউম (1–96)",
           "create_panel": "নিয়ন্ত্রণ প্যানেল স্বয়ংক্রিয়ভাবে তৈরি করুন",
-          "show_sidebar": "Home Assistant-এর সাইডবারে প্যানেল দেখান"
+          "show_sidebar": "Home Assistant-এর সাইডবারে প্যানেল দেখান",
+          "panel_title": "সাইডবারে প্যানেলের নাম"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP পোর্ট",
           "max_volume": "সর্বোচ্চ ভলিউম (1–96)",
           "create_panel": "নিয়ন্ত্রণ প্যানেল স্বয়ংক্রিয়ভাবে তৈরি করুন",
-          "show_sidebar": "Home Assistant-এর সাইডবারে প্যানেল দেখান"
+          "show_sidebar": "Home Assistant-এর সাইডবারে প্যানেল দেখান",
+          "panel_title": "সাইডবারে প্যানেলের নাম"
         }
       }
     },

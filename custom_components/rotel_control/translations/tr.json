@@ -9,7 +9,8 @@
           "port": "TCP bağlantı noktası",
           "max_volume": "En yüksek ses düzeyi (1–96)",
           "create_panel": "Kontrol panelini otomatik oluştur",
-          "show_sidebar": "Paneli Home Assistant kenar çubuğunda göster"
+          "show_sidebar": "Paneli Home Assistant kenar çubuğunda göster",
+          "panel_title": "Kenar çubuğundaki panel adı"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP bağlantı noktası",
           "max_volume": "En yüksek ses düzeyi (1–96)",
           "create_panel": "Kontrol panelini otomatik oluştur",
-          "show_sidebar": "Paneli Home Assistant kenar çubuğunda göster"
+          "show_sidebar": "Paneli Home Assistant kenar çubuğunda göster",
+          "panel_title": "Kenar çubuğundaki panel adı"
         }
       }
     },

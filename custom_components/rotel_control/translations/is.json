@@ -9,7 +9,8 @@
           "port": "TCP-gátt",
           "max_volume": "Hámarkshljóðstyrkur (1–96)",
           "create_panel": "Búa sjálfkrafa til stjórnborðið",
-          "show_sidebar": "Sýna stjórnborðið í hliðarstiku Home Assistant"
+          "show_sidebar": "Sýna stjórnborðið í hliðarstiku Home Assistant",
+          "panel_title": "Heiti spjalds á hliðarstikunni"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-gátt",
           "max_volume": "Hámarkshljóðstyrkur (1–96)",
           "create_panel": "Búa sjálfkrafa til stjórnborðið",
-          "show_sidebar": "Sýna stjórnborðið í hliðarstiku Home Assistant"
+          "show_sidebar": "Sýna stjórnborðið í hliðarstiku Home Assistant",
+          "panel_title": "Heiti spjalds á hliðarstikunni"
         }
       }
     },

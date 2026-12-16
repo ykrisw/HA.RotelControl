@@ -10,6 +10,7 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_CREATE_PANEL,
     CONF_MAX_VOLUME,
+    CONF_PANEL_TITLE,
     CONF_SHOW_SIDEBAR,
     DEFAULTS,
     DOMAIN,
@@ -38,6 +39,9 @@ def _schema(values):
             probatio.Required(
                 CONF_SHOW_SIDEBAR, default=values[CONF_SHOW_SIDEBAR]
             ): selector.BooleanSelector(),
+            probatio.Required(
+                CONF_PANEL_TITLE, default=values[CONF_PANEL_TITLE]
+            ): selector.TextSelector(),
         }
     )
 
@@ -51,6 +55,9 @@ def _address(value: str):
 
 async def _validate(hass, values, current=None):
     errors = {}
+    values[CONF_PANEL_TITLE] = (
+        values[CONF_PANEL_TITLE].strip() or DEFAULTS[CONF_PANEL_TITLE]
+    )
     try:
         host = _address(values[CONF_HOST])
         if host.is_unspecified or host.is_multicast:

@@ -9,7 +9,8 @@
           "port": "TCP-portti",
           "max_volume": "Suurin äänenvoimakkuus (1–96)",
           "create_panel": "Luo ohjauspaneeli automaattisesti",
-          "show_sidebar": "Näytä paneeli Home Assistantin sivupalkissa"
+          "show_sidebar": "Näytä paneeli Home Assistantin sivupalkissa",
+          "panel_title": "Paneelin nimi sivupalkissa"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-portti",
           "max_volume": "Suurin äänenvoimakkuus (1–96)",
           "create_panel": "Luo ohjauspaneeli automaattisesti",
-          "show_sidebar": "Näytä paneeli Home Assistantin sivupalkissa"
+          "show_sidebar": "Näytä paneeli Home Assistantin sivupalkissa",
+          "panel_title": "Paneelin nimi sivupalkissa"
         }
       }
     },

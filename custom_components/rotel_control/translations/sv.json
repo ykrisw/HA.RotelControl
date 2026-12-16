@@ -9,7 +9,8 @@
           "port": "TCP-port",
           "max_volume": "Högsta volym (1–96)",
           "create_panel": "Skapa kontrollpanelen automatiskt",
-          "show_sidebar": "Visa panelen i sidofältet i Home Assistant"
+          "show_sidebar": "Visa panelen i sidofältet i Home Assistant",
+          "panel_title": "Panelnamn i sidofältet"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-port",
           "max_volume": "Högsta volym (1–96)",
           "create_panel": "Skapa kontrollpanelen automatiskt",
-          "show_sidebar": "Visa panelen i sidofältet i Home Assistant"
+          "show_sidebar": "Visa panelen i sidofältet i Home Assistant",
+          "panel_title": "Panelnamn i sidofältet"
         }
       }
     },

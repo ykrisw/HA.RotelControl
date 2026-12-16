@@ -9,7 +9,8 @@
           "port": "TCP port",
           "max_volume": "Maksimalna jačina zvuka (1–96)",
           "create_panel": "Automatski napravi kontrolnu tablu",
-          "show_sidebar": "Prikaži tablu na bočnoj traci Home Assistant-a"
+          "show_sidebar": "Prikaži tablu na bočnoj traci Home Assistant-a",
+          "panel_title": "Naziv panela na bočnoj traci"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP port",
           "max_volume": "Maksimalna jačina zvuka (1–96)",
           "create_panel": "Automatski napravi kontrolnu tablu",
-          "show_sidebar": "Prikaži tablu na bočnoj traci Home Assistant-a"
+          "show_sidebar": "Prikaži tablu na bočnoj traci Home Assistant-a",
+          "panel_title": "Naziv panela na bočnoj traci"
         }
       }
     },

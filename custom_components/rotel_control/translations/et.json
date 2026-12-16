@@ -9,7 +9,8 @@
           "port": "TCP-port",
           "max_volume": "Maksimaalne helitugevus (1–96)",
           "create_panel": "Loo juhtpaneel automaatselt",
-          "show_sidebar": "Kuva paneeli Home Assistanti külgribal"
+          "show_sidebar": "Kuva paneeli Home Assistanti külgribal",
+          "panel_title": "Paneeli nimi külgribal"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-port",
           "max_volume": "Maksimaalne helitugevus (1–96)",
           "create_panel": "Loo juhtpaneel automaatselt",
-          "show_sidebar": "Kuva paneeli Home Assistanti külgribal"
+          "show_sidebar": "Kuva paneeli Home Assistanti külgribal",
+          "panel_title": "Paneeli nimi külgribal"
         }
       }
     },

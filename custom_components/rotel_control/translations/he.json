@@ -9,7 +9,8 @@
           "port": "יציאת TCP",
           "max_volume": "עוצמת קול מרבית (1–96)",
           "create_panel": "יצירה אוטומטית של לוח הבקרה",
-          "show_sidebar": "הצגת הלוח בסרגל הצד של Home Assistant"
+          "show_sidebar": "הצגת הלוח בסרגל הצד של Home Assistant",
+          "panel_title": "שם הלוח בסרגל הצד"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "יציאת TCP",
           "max_volume": "עוצמת קול מרבית (1–96)",
           "create_panel": "יצירה אוטומטית של לוח הבקרה",
-          "show_sidebar": "הצגת הלוח בסרגל הצד של Home Assistant"
+          "show_sidebar": "הצגת הלוח בסרגל הצד של Home Assistant",
+          "panel_title": "שם הלוח בסרגל הצד"
         }
       }
     },

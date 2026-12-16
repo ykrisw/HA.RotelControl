@@ -9,7 +9,8 @@
           "port": "TCP prievadas",
           "max_volume": "Didžiausias garsumas (1–96)",
           "create_panel": "Automatiškai sukurti valdymo skydelį",
-          "show_sidebar": "Rodyti skydelį Home Assistant šoninėje juostoje"
+          "show_sidebar": "Rodyti skydelį Home Assistant šoninėje juostoje",
+          "panel_title": "Skydelio pavadinimas šoninėje juostoje"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP prievadas",
           "max_volume": "Didžiausias garsumas (1–96)",
           "create_panel": "Automatiškai sukurti valdymo skydelį",
-          "show_sidebar": "Rodyti skydelį Home Assistant šoninėje juostoje"
+          "show_sidebar": "Rodyti skydelį Home Assistant šoninėje juostoje",
+          "panel_title": "Skydelio pavadinimas šoninėje juostoje"
         }
       }
     },

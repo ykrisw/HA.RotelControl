@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Uasairde fuaime (1–96)",
           "create_panel": "Cruthaigh an painéal rialaithe go huathoibríoch",
-          "show_sidebar": "Taispeáin an painéal i mbarra taoibh Home Assistant"
+          "show_sidebar": "Taispeáin an painéal i mbarra taoibh Home Assistant",
+          "panel_title": "Ainm an phainéil sa bharra taoibh"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Uasairde fuaime (1–96)",
           "create_panel": "Cruthaigh an painéal rialaithe go huathoibríoch",
-          "show_sidebar": "Taispeáin an painéal i mbarra taoibh Home Assistant"
+          "show_sidebar": "Taispeáin an painéal i mbarra taoibh Home Assistant",
+          "panel_title": "Ainm an phainéil sa bharra taoibh"
         }
       }
     },
