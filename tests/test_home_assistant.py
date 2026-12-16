@@ -49,25 +49,16 @@ METADATA = json.loads((ROOT / "hacs.json").read_text())
 MANIFEST = json.loads((COMPONENT_DIR / "manifest.json").read_text())
 
 
-def package(version, *, domain=DOMAIN):
-    """Build the same repository tree the Marketplace extracts from GitHub."""
+def package(*, domain=DOMAIN):
+    """Build a release asset with the integration files at its root."""
     output = BytesIO()
     with ZipFile(output, "w") as archive:
-        root = Path("repository")
-        archive.write(ROOT / "hacs.json", str(root / "hacs.json"))
         for file in COMPONENT_DIR.rglob("*"):
             if not file.is_file() or "__pycache__" in file.parts:
                 continue
-            target = str(root / file.relative_to(ROOT))
-            if file.name == "manifest.json":
-                archive.writestr(
-                    target,
-                    json.dumps(MANIFEST | {"version": version, "domain": domain}),
-                )
-            elif file.name == "panel.js":
-                archive.writestr(
-                    target, file.read_bytes() + f"\n// fixture for {version}\n".encode()
-                )
+            target = file.relative_to(COMPONENT_DIR).as_posix()
+            if target == "manifest.json" and domain != DOMAIN:
+                archive.writestr(target, json.dumps(MANIFEST | {"domain": domain}))
             else:
                 archive.write(file, target)
     return output.getvalue()
@@ -122,8 +113,8 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
             repository = IntegrationRepository(marketplace, "ykrisw/HA.RotelControl")
             repository.data.id = "1"
             marketplace.repositories.register(repository, default=True)
-            preview = MANIFEST["version"]
-            previous = "1.0.0-preview.1"
+            stable = f"v{MANIFEST['version']}"
+            previous = "v1.0.0-preview.1"
             previous_commit = "4b2172a8d178d04cb4105e18101c6afa1a7a425f"
             previous_archive = await hass.async_add_executor_job(
                 subprocess.check_output,
@@ -137,16 +128,25 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     previous_commit,
                 ],
             )
-            archives = {previous: previous_archive, preview: package(preview)}
+            archives = {previous: previous_archive, stable: package()}
             repository.data.last_version = previous
 
             async def fake_download(url, **kwargs):
+                if repository.data.last_version == stable:
+                    self.assertEqual(
+                        url.path,
+                        f"ykrisw/HA.RotelControl/releases/download/{stable}/{METADATA['filename']}",
+                    )
                 return archives[repository.data.last_version]
+
+            async def fake_marketplace_manifest(*, version):
+                metadata = METADATA if version == stable else {"name": METADATA["name"]}
+                return RepositoryManifest.from_dict(metadata)
 
             async def fake_raw_manifest(version, path):
                 expected = f"custom_components/{DOMAIN}/manifest.json"
                 self.assertEqual(path, expected)
-                return MANIFEST | {"version": version}
+                return MANIFEST | {"version": version.removeprefix("v")}
 
             # Only the remote GitHub calls are replaced. Content resolution, archive
             # extraction, validation, reload, and removal run in Marketplace Core.
@@ -157,7 +157,7 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 patch.object(
                     repository,
                     "get_repository_manifest",
-                    return_value=RepositoryManifest.from_dict(METADATA),
+                    side_effect=fake_marketplace_manifest,
                 ),
                 patch.object(
                     repository,
@@ -169,7 +169,7 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(installed.is_dir())
                 self.assertEqual(
                     json.loads((installed / "manifest.json").read_text())["version"],
-                    previous,
+                    previous.removeprefix("v"),
                 )
                 self.assertEqual(
                     (installed / "frontend" / "panel.js").read_bytes(),
@@ -295,9 +295,14 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
 
                 # Exercise the custom repository path as well as the catalog.
                 # common_update is the GitHub transport/release discovery step.
+                git_tree = subprocess.check_output(
+                    ["git", "archive", "--format=zip", "--prefix=repository/", "HEAD"],
+                    cwd=ROOT,
+                )
+
                 async def fake_common_update(*args, **kwargs):
                     repository.tree = RepositoryArchive(
-                        archives[repository.data.last_version]
+                        git_tree
                     ).tree
                     repository.repository_manifest = RepositoryManifest.from_dict(
                         METADATA
@@ -309,7 +314,7 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(original[config_title], "Connect to ROTEL")
                 saved_data = dict(entry.data)
                 saved_options = dict(entry.options)
-                repository.data.last_version = preview
+                repository.data.last_version = stable
                 with (
                     patch.object(
                         marketplace.repositories, "is_default", return_value=False
@@ -323,13 +328,13 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                         return_value=MANIFEST,
                     ),
                 ):
-                    await repository.async_install_repository(ref=preview)
-                    archives[preview] = package(preview, domain="rotel")
+                    await repository.async_install_repository(ref=stable)
+                    archives[stable] = package(domain="rotel")
                     with self.assertRaises(MarketplaceError):
-                        await repository.async_install_repository(ref=preview)
+                        await repository.async_install_repository(ref=stable)
                 self.assertEqual(
                     json.loads((installed / "manifest.json").read_text())["version"],
-                    preview,
+                    MANIFEST["version"],
                 )
                 self.assertTrue(repository.pending_restart)
                 for path in (installed / "translations").glob("*.json"):
