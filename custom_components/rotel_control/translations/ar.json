@@ -9,7 +9,8 @@
           "port": "منفذ TCP",
           "max_volume": "الحد الأقصى لمستوى الصوت (1–96)",
           "create_panel": "إنشاء لوحة التحكم تلقائيًا",
-          "show_sidebar": "إظهار اللوحة في الشريط الجانبي لـ Home Assistant"
+          "show_sidebar": "إظهار اللوحة في الشريط الجانبي لـ Home Assistant",
+          "panel_title": "اسم اللوحة في الشريط الجانبي"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "منفذ TCP",
           "max_volume": "الحد الأقصى لمستوى الصوت (1–96)",
           "create_panel": "إنشاء لوحة التحكم تلقائيًا",
-          "show_sidebar": "إظهار اللوحة في الشريط الجانبي لـ Home Assistant"
+          "show_sidebar": "إظهار اللوحة في الشريط الجانبي لـ Home Assistant",
+          "panel_title": "اسم اللوحة في الشريط الجانبي"
         }
       }
     },

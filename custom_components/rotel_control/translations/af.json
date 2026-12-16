@@ -9,7 +9,8 @@
           "port": "TCP-poort",
           "max_volume": "Maksimum volume (1–96)",
           "create_panel": "Skep die beheerpaneel outomaties",
-          "show_sidebar": "Wys die paneel in die Home Assistant-sybalk"
+          "show_sidebar": "Wys die paneel in die Home Assistant-sybalk",
+          "panel_title": "Paneelnaam in die sybalk"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-poort",
           "max_volume": "Maksimum volume (1–96)",
           "create_panel": "Skep die beheerpaneel outomaties",
-          "show_sidebar": "Wys die paneel in die Home Assistant-sybalk"
+          "show_sidebar": "Wys die paneel in die Home Assistant-sybalk",
+          "panel_title": "Paneelnaam in die sybalk"
         }
       }
     },

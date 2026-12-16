@@ -9,7 +9,8 @@
           "port": "TCP پورٹ",
           "max_volume": "زیادہ سے زیادہ آواز (1–96)",
           "create_panel": "کنٹرول پینل خودکار طور پر بنائیں",
-          "show_sidebar": "پینل Home Assistant کی سائیڈ بار میں دکھائیں"
+          "show_sidebar": "پینل Home Assistant کی سائیڈ بار میں دکھائیں",
+          "panel_title": "سائیڈ بار میں پینل کا نام"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP پورٹ",
           "max_volume": "زیادہ سے زیادہ آواز (1–96)",
           "create_panel": "کنٹرول پینل خودکار طور پر بنائیں",
-          "show_sidebar": "پینل Home Assistant کی سائیڈ بار میں دکھائیں"
+          "show_sidebar": "پینل Home Assistant کی سائیڈ بار میں دکھائیں",
+          "panel_title": "سائیڈ بار میں پینل کا نام"
         }
       }
     },

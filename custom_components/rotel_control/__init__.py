@@ -10,7 +10,13 @@ from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.http import KEY_HASS
 
-from .const import CONF_CREATE_PANEL, CONF_SHOW_SIDEBAR, DEFAULTS, DOMAIN
+from .const import (
+    CONF_CREATE_PANEL,
+    CONF_PANEL_TITLE,
+    CONF_SHOW_SIDEBAR,
+    DEFAULTS,
+    DOMAIN,
+)
 
 PLATFORMS = [Platform.MEDIA_PLAYER]
 MODULE_URL = "/api/rotel_control/panel.js"
@@ -44,6 +50,7 @@ class _Panel:
         self.hass = hass
         self.entry_id = entry.entry_id
         self.path = f"rotel-control-{entry.entry_id.lower()}"
+        self._title = settings[CONF_PANEL_TITLE]
         self._show_sidebar = settings[CONF_SHOW_SIDEBAR]
         self._panel = None
         self._entity_id = None
@@ -63,7 +70,7 @@ class _Panel:
         frontend.async_register_built_in_panel(
             self.hass,
             "custom",
-            sidebar_title="ROTEL",
+            sidebar_title=self._title,
             sidebar_icon="mdi:audio-input-rca",
             frontend_url_path=self.path,
             config={

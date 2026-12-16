@@ -9,7 +9,8 @@
           "port": "Cổng TCP",
           "max_volume": "Âm lượng tối đa (1–96)",
           "create_panel": "Tự động tạo bảng điều khiển",
-          "show_sidebar": "Hiển thị bảng điều khiển trong thanh bên của Home Assistant"
+          "show_sidebar": "Hiển thị bảng điều khiển trong thanh bên của Home Assistant",
+          "panel_title": "Tên bảng điều khiển trong thanh bên"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Cổng TCP",
           "max_volume": "Âm lượng tối đa (1–96)",
           "create_panel": "Tự động tạo bảng điều khiển",
-          "show_sidebar": "Hiển thị bảng điều khiển trong thanh bên của Home Assistant"
+          "show_sidebar": "Hiển thị bảng điều khiển trong thanh bên của Home Assistant",
+          "panel_title": "Tên bảng điều khiển trong thanh bên"
         }
       }
     },

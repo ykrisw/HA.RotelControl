@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Volume maximal (1–96)",
           "create_panel": "Créer automatiquement le panneau de commande",
-          "show_sidebar": "Afficher le panneau dans la barre latérale de Home Assistant"
+          "show_sidebar": "Afficher le panneau dans la barre latérale de Home Assistant",
+          "panel_title": "Nom du panneau dans la barre latérale"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Volume maximal (1–96)",
           "create_panel": "Créer automatiquement le panneau de commande",
-          "show_sidebar": "Afficher le panneau dans la barre latérale de Home Assistant"
+          "show_sidebar": "Afficher le panneau dans la barre latérale de Home Assistant",
+          "panel_title": "Nom du panneau dans la barre latérale"
         }
       }
     },

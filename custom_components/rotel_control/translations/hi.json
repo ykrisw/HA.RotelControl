@@ -9,7 +9,8 @@
           "port": "TCP पोर्ट",
           "max_volume": "अधिकतम वॉल्यूम (1–96)",
           "create_panel": "कंट्रोल पैनल अपने आप बनाएँ",
-          "show_sidebar": "Home Assistant की साइडबार में पैनल दिखाएँ"
+          "show_sidebar": "Home Assistant की साइडबार में पैनल दिखाएँ",
+          "panel_title": "साइडबार में पैनल का नाम"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP पोर्ट",
           "max_volume": "अधिकतम वॉल्यूम (1–96)",
           "create_panel": "कंट्रोल पैनल अपने आप बनाएँ",
-          "show_sidebar": "Home Assistant की साइडबार में पैनल दिखाएँ"
+          "show_sidebar": "Home Assistant की साइडबार में पैनल दिखाएँ",
+          "panel_title": "साइडबार में पैनल का नाम"
         }
       }
     },

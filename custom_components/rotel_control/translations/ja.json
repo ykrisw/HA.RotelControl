@@ -9,7 +9,8 @@
           "port": "TCP ポート",
           "max_volume": "最大音量 (1–96)",
           "create_panel": "操作パネルを自動で作成",
-          "show_sidebar": "Home Assistant のサイドバーにパネルを表示"
+          "show_sidebar": "Home Assistant のサイドバーにパネルを表示",
+          "panel_title": "サイドバーに表示するパネル名"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP ポート",
           "max_volume": "最大音量 (1–96)",
           "create_panel": "操作パネルを自動で作成",
-          "show_sidebar": "Home Assistant のサイドバーにパネルを表示"
+          "show_sidebar": "Home Assistant のサイドバーにパネルを表示",
+          "panel_title": "サイドバーに表示するパネル名"
         }
       }
     },

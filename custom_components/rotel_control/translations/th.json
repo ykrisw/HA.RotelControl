@@ -9,7 +9,8 @@
           "port": "พอร์ต TCP",
           "max_volume": "ระดับเสียงสูงสุด (1–96)",
           "create_panel": "สร้างแผงควบคุมอัตโนมัติ",
-          "show_sidebar": "แสดงแผงควบคุมในแถบด้านข้างของ Home Assistant"
+          "show_sidebar": "แสดงแผงควบคุมในแถบด้านข้างของ Home Assistant",
+          "panel_title": "ชื่อแผงในแถบด้านข้าง"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "พอร์ต TCP",
           "max_volume": "ระดับเสียงสูงสุด (1–96)",
           "create_panel": "สร้างแผงควบคุมอัตโนมัติ",
-          "show_sidebar": "แสดงแผงควบคุมในแถบด้านข้างของ Home Assistant"
+          "show_sidebar": "แสดงแผงควบคุมในแถบด้านข้างของ Home Assistant",
+          "panel_title": "ชื่อแผงในแถบด้านข้าง"
         }
       }
     },

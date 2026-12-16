@@ -9,7 +9,8 @@
           "port": "Vrata TCP",
           "max_volume": "Največja glasnost (1–96)",
           "create_panel": "Samodejno ustvari nadzorno ploščo",
-          "show_sidebar": "Prikaži ploščo v stranski vrstici Home Assistanta"
+          "show_sidebar": "Prikaži ploščo v stranski vrstici Home Assistanta",
+          "panel_title": "Ime plošče v stranski vrstici"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Vrata TCP",
           "max_volume": "Največja glasnost (1–96)",
           "create_panel": "Samodejno ustvari nadzorno ploščo",
-          "show_sidebar": "Prikaži ploščo v stranski vrstici Home Assistanta"
+          "show_sidebar": "Prikaži ploščo v stranski vrstici Home Assistanta",
+          "panel_title": "Ime plošče v stranski vrstici"
         }
       }
     },

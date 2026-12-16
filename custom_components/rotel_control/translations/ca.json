@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Volum màxim (1–96)",
           "create_panel": "Crea automàticament el tauler de control",
-          "show_sidebar": "Mostra el tauler a la barra lateral de Home Assistant"
+          "show_sidebar": "Mostra el tauler a la barra lateral de Home Assistant",
+          "panel_title": "Nom del tauler a la barra lateral"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Volum màxim (1–96)",
           "create_panel": "Crea automàticament el tauler de control",
-          "show_sidebar": "Mostra el tauler a la barra lateral de Home Assistant"
+          "show_sidebar": "Mostra el tauler a la barra lateral de Home Assistant",
+          "panel_title": "Nom del tauler a la barra lateral"
         }
       }
     },

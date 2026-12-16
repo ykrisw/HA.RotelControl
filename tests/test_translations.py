@@ -46,7 +46,9 @@ class TranslationTests(unittest.TestCase):
             backend["en"],
             json.loads((COMPONENT / "strings.json").read_text(encoding="utf-8")),
         )
-        form_fields = {"host", "port", "max_volume", "create_panel", "show_sidebar"}
+        form_fields = {
+            "host", "port", "max_volume", "create_panel", "show_sidebar", "panel_title"
+        }
         panel_fields = {
             "source",
             "volume",

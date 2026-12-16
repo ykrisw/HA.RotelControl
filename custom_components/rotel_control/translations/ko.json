@@ -9,7 +9,8 @@
           "port": "TCP 포트",
           "max_volume": "최대 음량 (1–96)",
           "create_panel": "제어 패널 자동 생성",
-          "show_sidebar": "Home Assistant 사이드바에 패널 표시"
+          "show_sidebar": "Home Assistant 사이드바에 패널 표시",
+          "panel_title": "사이드바에 표시할 패널 이름"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP 포트",
           "max_volume": "최대 음량 (1–96)",
           "create_panel": "제어 패널 자동 생성",
-          "show_sidebar": "Home Assistant 사이드바에 패널 표시"
+          "show_sidebar": "Home Assistant 사이드바에 패널 표시",
+          "panel_title": "사이드바에 표시할 패널 이름"
         }
       }
     },

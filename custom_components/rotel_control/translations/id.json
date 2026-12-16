@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Volume maksimum (1–96)",
           "create_panel": "Buat panel kontrol secara otomatis",
-          "show_sidebar": "Tampilkan panel di bilah samping Home Assistant"
+          "show_sidebar": "Tampilkan panel di bilah samping Home Assistant",
+          "panel_title": "Nama panel di bilah sisi"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Volume maksimum (1–96)",
           "create_panel": "Buat panel kontrol secara otomatis",
-          "show_sidebar": "Tampilkan panel di bilah samping Home Assistant"
+          "show_sidebar": "Tampilkan panel di bilah samping Home Assistant",
+          "panel_title": "Nama panel di bilah sisi"
         }
       }
     },

@@ -9,7 +9,8 @@
           "port": "TCP पोर्ट",
           "max_volume": "अधिकतम भोल्युम (1–96)",
           "create_panel": "नियन्त्रण प्यानल स्वतः बनाउनुहोस्",
-          "show_sidebar": "Home Assistant को साइडबारमा प्यानल देखाउनुहोस्"
+          "show_sidebar": "Home Assistant को साइडबारमा प्यानल देखाउनुहोस्",
+          "panel_title": "साइडबारमा प्यानलको नाम"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP पोर्ट",
           "max_volume": "अधिकतम भोल्युम (1–96)",
           "create_panel": "नियन्त्रण प्यानल स्वतः बनाउनुहोस्",
-          "show_sidebar": "Home Assistant को साइडबारमा प्यानल देखाउनुहोस्"
+          "show_sidebar": "Home Assistant को साइडबारमा प्यानल देखाउनुहोस्",
+          "panel_title": "साइडबारमा प्यानलको नाम"
         }
       }
     },

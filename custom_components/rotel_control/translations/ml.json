@@ -9,7 +9,8 @@
           "port": "TCP പോർട്ട്",
           "max_volume": "പരമാവധി ശബ്ദനില (1–96)",
           "create_panel": "നിയന്ത്രണ പാനൽ സ്വയമേവ സൃഷ്ടിക്കുക",
-          "show_sidebar": "Home Assistant സൈഡ്‌ബാറിൽ പാനൽ കാണിക്കുക"
+          "show_sidebar": "Home Assistant സൈഡ്‌ബാറിൽ പാനൽ കാണിക്കുക",
+          "panel_title": "സൈഡ്‌ബാറിലെ പാനലിന്റെ പേര്"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP പോർട്ട്",
           "max_volume": "പരമാവധി ശബ്ദനില (1–96)",
           "create_panel": "നിയന്ത്രണ പാനൽ സ്വയമേവ സൃഷ്ടിക്കുക",
-          "show_sidebar": "Home Assistant സൈഡ്‌ബാറിൽ പാനൽ കാണിക്കുക"
+          "show_sidebar": "Home Assistant സൈഡ്‌ബാറിൽ പാനൽ കാണിക്കുക",
+          "panel_title": "സൈഡ്‌ബാറിലെ പാനലിന്റെ പേര്"
         }
       }
     },

@@ -9,7 +9,8 @@
           "port": "درگاه TCP",
           "max_volume": "حداکثر بلندی صدا (1–96)",
           "create_panel": "ساخت خودکار پنل کنترل",
-          "show_sidebar": "نمایش پنل در نوار کناری Home Assistant"
+          "show_sidebar": "نمایش پنل در نوار کناری Home Assistant",
+          "panel_title": "نام پنل در نوار کناری"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "درگاه TCP",
           "max_volume": "حداکثر بلندی صدا (1–96)",
           "create_panel": "ساخت خودکار پنل کنترل",
-          "show_sidebar": "نمایش پنل در نوار کناری Home Assistant"
+          "show_sidebar": "نمایش پنل در نوار کناری Home Assistant",
+          "panel_title": "نام پنل در نوار کناری"
         }
       }
     },

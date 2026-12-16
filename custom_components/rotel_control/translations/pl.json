@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Maksymalna głośność (1–96)",
           "create_panel": "Automatycznie utwórz panel sterowania",
-          "show_sidebar": "Pokaż panel w menu bocznym Home Assistant"
+          "show_sidebar": "Pokaż panel w menu bocznym Home Assistant",
+          "panel_title": "Nazwa panelu w menu bocznym"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Maksymalna głośność (1–96)",
           "create_panel": "Automatycznie utwórz panel sterowania",
-          "show_sidebar": "Pokaż panel w menu bocznym Home Assistant"
+          "show_sidebar": "Pokaż panel w menu bocznym Home Assistant",
+          "panel_title": "Nazwa panelu w menu bocznym"
         }
       }
     },

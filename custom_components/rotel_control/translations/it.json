@@ -9,7 +9,8 @@
           "port": "Porta TCP",
           "max_volume": "Volume massimo (1–96)",
           "create_panel": "Crea automaticamente il pannello di controllo",
-          "show_sidebar": "Mostra il pannello nella barra laterale di Home Assistant"
+          "show_sidebar": "Mostra il pannello nella barra laterale di Home Assistant",
+          "panel_title": "Nome del pannello nella barra laterale"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Porta TCP",
           "max_volume": "Volume massimo (1–96)",
           "create_panel": "Crea automaticamente il pannello di controllo",
-          "show_sidebar": "Mostra il pannello nella barra laterale di Home Assistant"
+          "show_sidebar": "Mostra il pannello nella barra laterale di Home Assistant",
+          "panel_title": "Nome del pannello nella barra laterale"
         }
       }
     },

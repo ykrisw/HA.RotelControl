@@ -1,5 +1,6 @@
 """Integration lifecycle tests using HA Core and Marketplace's real installer."""
 
+import asyncio
 import json
 import subprocess
 import unittest
@@ -35,6 +36,7 @@ from homeassistant.config_entries import (
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.http import KEY_HASS
 from homeassistant.helpers.translation import async_get_translations
@@ -114,8 +116,8 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
             repository.data.id = "1"
             marketplace.repositories.register(repository, default=True)
             stable = f"v{MANIFEST['version']}"
-            previous = "v1.0.0-preview.1"
-            previous_commit = "4b2172a8d178d04cb4105e18101c6afa1a7a425f"
+            previous = "v1.1.0"
+            previous_commit = "6b86c284a658d61c7aca23a8621adc9672722147"
             previous_archive = await hass.async_add_executor_job(
                 subprocess.check_output,
                 [
@@ -124,23 +126,25 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     str(ROOT),
                     "archive",
                     "--format=zip",
-                    "--prefix=repository/",
-                    previous_commit,
+                    f"{previous_commit}:custom_components/{DOMAIN}",
                 ],
             )
+            previous_metadata = METADATA | {"filename": "HA.RotelControl.1.1.0.zip"}
             archives = {previous: previous_archive, stable: package()}
             repository.data.last_version = previous
+            repository.data.domain = DOMAIN
+            repository.repository_manifest = RepositoryManifest.from_dict(previous_metadata)
 
             async def fake_download(url, **kwargs):
-                if repository.data.last_version == stable:
-                    self.assertEqual(
-                        url.path,
-                        f"ykrisw/HA.RotelControl/releases/download/{stable}/{METADATA['filename']}",
-                    )
-                return archives[repository.data.last_version]
+                version = repository.data.last_version
+                filename = (METADATA if version == stable else previous_metadata)["filename"]
+                self.assertEqual(
+                    url.path, f"ykrisw/HA.RotelControl/releases/download/{version}/{filename}"
+                )
+                return archives[version]
 
             async def fake_marketplace_manifest(*, version):
-                metadata = METADATA if version == stable else {"name": METADATA["name"]}
+                metadata = METADATA if version == stable else previous_metadata
                 return RepositoryManifest.from_dict(metadata)
 
             async def fake_raw_manifest(version, path):
@@ -173,9 +177,7 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertEqual(
                     (installed / "frontend" / "panel.js").read_bytes(),
-                    RepositoryArchive(previous_archive).read(
-                        f"custom_components/{DOMAIN}/frontend/panel.js"
-                    ),
+                    (COMPONENT_DIR / "frontend/panel.js").read_bytes(),
                 )
 
                 flow = await hass.config_entries.flow.async_init(
@@ -311,7 +313,7 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
 
                 config_title = f"component.{DOMAIN}.config.step.user.title"
                 original = await async_get_translations(hass, "fr", "config", (DOMAIN,))
-                self.assertEqual(original[config_title], "Connect to ROTEL")
+                self.assertEqual(original[config_title], "Se connecter à ROTEL")
                 saved_data = dict(entry.data)
                 saved_options = dict(entry.options)
                 repository.data.last_version = stable
@@ -329,9 +331,11 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     ),
                 ):
                     await repository.async_install_repository(ref=stable)
+                    good_archive = archives[stable]
                     archives[stable] = package(domain="rotel")
                     with self.assertRaises(MarketplaceError):
                         await repository.async_install_repository(ref=stable)
+                    archives[stable] = good_archive
                 self.assertEqual(
                     json.loads((installed / "manifest.json").read_text())["version"],
                     MANIFEST["version"],
@@ -349,12 +353,21 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                         config_strings[config_title],
                         locale["config"]["step"]["user"]["title"],
                     )
+                    options_step = f"component.{DOMAIN}.options.step.init"
                     self.assertEqual(
-                        options_strings[f"component.{DOMAIN}.options.step.init.title"],
+                        options_strings[f"{options_step}.title"],
                         locale["options"]["step"]["init"]["title"],
                     )
+                    self.assertEqual(
+                        config_strings[f"component.{DOMAIN}.config.step.user.data.panel_title"],
+                        locale["config"]["step"]["user"]["data"]["panel_title"],
+                    )
+                    self.assertEqual(
+                        options_strings[f"{options_step}.data.panel_title"],
+                        locale["options"]["step"]["init"]["data"]["panel_title"],
+                    )
                 self.assertEqual(view.get(request).body, previous_module)
-                self.assertNotEqual(
+                self.assertEqual(
                     (installed / "frontend" / "panel.js").read_bytes(), previous_module
                 )
                 self.assertEqual(entry.data, saved_data)
@@ -388,6 +401,9 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertEqual(panels[panel_path].config["entity_id"], renamed)
 
+                self.assertEqual(panels[panel_path].sidebar_title, "ROTEL")
+                device = dr.async_get(hass).async_get(registry.async_get(renamed).device_id)
+                self.assertIsNotNone(device)
                 self.assertFalse(
                     (await hass.config_entries.async_remove(entry.entry_id))[
                         "require_restart"
@@ -404,6 +420,34 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     view.get(request)
                 self.assertIs(panels["fixture-panel"], untouched)
                 self.assertFalse(hass.config_entries.async_entries(DOMAIN))
+                self.assertIsNone(registry.async_get(renamed))
+                self.assertIsNone(hass.states.get(renamed))
+                self.assertIsNone(dr.async_get(hass).async_get(device.id))
+                self.assertFalse(any(
+                    task.get_name() == "ROTEL TCP supervision" and not task.done()
+                    for task in asyncio.all_tasks()
+                ))
+                await repository.async_install_repository(ref=stable)
+                self.assertTrue(installed.is_dir())
+                self.assertFalse(hass.config_entries.async_entries(DOMAIN))
+                self.assertNotIn(panel_path, panels)
+                self.assertFalse(simulator.connections)
+                self.assertIs(panels["fixture-panel"], untouched)
+                fresh_flow = await hass.config_entries.flow.async_init(
+                    DOMAIN, context={"source": "user"}
+                )
+                fresh = await hass.config_entries.flow.async_configure(
+                    fresh_flow["flow_id"], settings
+                )
+                self.assertEqual(fresh["type"], FlowResultType.CREATE_ENTRY)
+                new_entry = fresh["result"]
+                self.assertNotEqual(new_entry.entry_id, entry.entry_id)
+                self.assertEqual(dict(new_entry.options), {})
+                new_panel = f"rotel-control-{new_entry.entry_id.lower()}"
+                await wait_for(
+                    lambda: new_panel in panels and bool(simulator.connections)
+                )
+                self.assertEqual(panels[new_panel].sidebar_title, "ROTEL")
         finally:
             await hass.async_stop(force=True)
             await simulator.stop()

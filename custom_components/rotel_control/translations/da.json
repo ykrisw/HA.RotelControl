@@ -9,7 +9,8 @@
           "port": "TCP-port",
           "max_volume": "Maksimal lydstyrke (1–96)",
           "create_panel": "Opret betjeningspanelet automatisk",
-          "show_sidebar": "Vis panelet i sidebjælken i Home Assistant"
+          "show_sidebar": "Vis panelet i sidebjælken i Home Assistant",
+          "panel_title": "Panelnavn i sidebjælken"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-port",
           "max_volume": "Maksimal lydstyrke (1–96)",
           "create_panel": "Opret betjeningspanelet automatisk",
-          "show_sidebar": "Vis panelet i sidebjælken i Home Assistant"
+          "show_sidebar": "Vis panelet i sidebjælken i Home Assistant",
+          "panel_title": "Panelnavn i sidebjælken"
         }
       }
     },

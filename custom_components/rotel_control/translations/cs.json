@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Maximální hlasitost (1–96)",
           "create_panel": "Automaticky vytvořit ovládací panel",
-          "show_sidebar": "Zobrazit panel v postranním panelu Home Assistant"
+          "show_sidebar": "Zobrazit panel v postranním panelu Home Assistant",
+          "panel_title": "Název panelu v postranním panelu"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Maximální hlasitost (1–96)",
           "create_panel": "Automaticky vytvořit ovládací panel",
-          "show_sidebar": "Zobrazit panel v postranním panelu Home Assistant"
+          "show_sidebar": "Zobrazit panel v postranním panelu Home Assistant",
+          "panel_title": "Název panelu v postranním panelu"
         }
       }
     },

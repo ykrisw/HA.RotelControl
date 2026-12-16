@@ -9,7 +9,8 @@
           "port": "TCP-poort",
           "max_volume": "Maximumvolume (1–96)",
           "create_panel": "Bedieningspaneel automatisch aanmaken",
-          "show_sidebar": "Paneel tonen in de zijbalk van Home Assistant"
+          "show_sidebar": "Paneel tonen in de zijbalk van Home Assistant",
+          "panel_title": "Paneelnaam in de zijbalk"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-poort",
           "max_volume": "Maximumvolume (1–96)",
           "create_panel": "Bedieningspaneel automatisch aanmaken",
-          "show_sidebar": "Paneel tonen in de zijbalk van Home Assistant"
+          "show_sidebar": "Paneel tonen in de zijbalk van Home Assistant",
+          "panel_title": "Paneelnaam in de zijbalk"
         }
       }
     },

@@ -9,7 +9,8 @@
           "port": "TCP-poarte",
           "max_volume": "Maksimaal folume (1–96)",
           "create_panel": "Meitsje it betsjinningspaniel automatysk",
-          "show_sidebar": "Toan it paniel yn de sydbalke fan Home Assistant"
+          "show_sidebar": "Toan it paniel yn de sydbalke fan Home Assistant",
+          "panel_title": "Namme fan it paniel yn de sydbalke"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP-poarte",
           "max_volume": "Maksimaal folume (1–96)",
           "create_panel": "Meitsje it betsjinningspaniel automatysk",
-          "show_sidebar": "Toan it paniel yn de sydbalke fan Home Assistant"
+          "show_sidebar": "Toan it paniel yn de sydbalke fan Home Assistant",
+          "panel_title": "Namme fan it paniel yn de sydbalke"
         }
       }
     },

@@ -9,7 +9,8 @@
           "port": "TCP port",
           "max_volume": "Najveća glasnoća (1–96)",
           "create_panel": "Automatski kreiraj upravljačku ploču",
-          "show_sidebar": "Prikaži ploču u bočnoj traci Home Assistanta"
+          "show_sidebar": "Prikaži ploču u bočnoj traci Home Assistanta",
+          "panel_title": "Naziv panela na bočnoj traci"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP port",
           "max_volume": "Najveća glasnoća (1–96)",
           "create_panel": "Automatski kreiraj upravljačku ploču",
-          "show_sidebar": "Prikaži ploču u bočnoj traci Home Assistanta"
+          "show_sidebar": "Prikaži ploču u bočnoj traci Home Assistanta",
+          "panel_title": "Naziv panela na bočnoj traci"
         }
       }
     },

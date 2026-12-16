@@ -9,7 +9,8 @@
           "port": "TCP ataka",
           "max_volume": "Gehieneko bolumena (1–96)",
           "create_panel": "Sortu automatikoki kontrol-panela",
-          "show_sidebar": "Erakutsi panela Home Assistant-en alboko barran"
+          "show_sidebar": "Erakutsi panela Home Assistant-en alboko barran",
+          "panel_title": "Panelaren izena alboko barran"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "TCP ataka",
           "max_volume": "Gehieneko bolumena (1–96)",
           "create_panel": "Sortu automatikoki kontrol-panela",
-          "show_sidebar": "Erakutsi panela Home Assistant-en alboko barran"
+          "show_sidebar": "Erakutsi panela Home Assistant-en alboko barran",
+          "panel_title": "Panelaren izena alboko barran"
         }
       }
     },

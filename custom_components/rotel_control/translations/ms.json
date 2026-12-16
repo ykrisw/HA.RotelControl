@@ -9,7 +9,8 @@
           "port": "Port TCP",
           "max_volume": "Kelantangan maksimum (1–96)",
           "create_panel": "Cipta panel kawalan secara automatik",
-          "show_sidebar": "Papar panel dalam bar sisi Home Assistant"
+          "show_sidebar": "Papar panel dalam bar sisi Home Assistant",
+          "panel_title": "Nama panel dalam bar sisi"
         }
       }
     },
@@ -29,7 +30,8 @@
           "port": "Port TCP",
           "max_volume": "Kelantangan maksimum (1–96)",
           "create_panel": "Cipta panel kawalan secara automatik",
-          "show_sidebar": "Papar panel dalam bar sisi Home Assistant"
+          "show_sidebar": "Papar panel dalam bar sisi Home Assistant",
+          "panel_title": "Nama panel dalam bar sisi"
         }
       }
     },
