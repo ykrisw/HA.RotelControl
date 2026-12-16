@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz z urządzeniem ROTEL",
+        "data": {
+          "host": "Adres IP urządzenia ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Maksymalna głośność (1–96)",
+          "create_panel": "Automatycznie utwórz panel sterowania",
+          "show_sidebar": "Pokaż panel w menu bocznym Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Wpisz prawidłowy adres IP urządzenia (unicast).",
+      "invalid_number": "Wpisz liczbę całkowitą z dozwolonego zakresu.",
+      "already_configured": "Ten adres i port ROTEL są już skonfigurowane.",
+      "cannot_connect": "Urządzenie nie odpowiedziało na zapytanie o zasilanie. Sprawdź adres IP, port i połączenie sieciowe."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia ROTEL",
+        "data": {
+          "host": "Adres IP urządzenia ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Maksymalna głośność (1–96)",
+          "create_panel": "Automatycznie utwórz panel sterowania",
+          "show_sidebar": "Pokaż panel w menu bocznym Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Wpisz prawidłowy adres IP urządzenia (unicast).",
+      "invalid_number": "Wpisz liczbę całkowitą z dozwolonego zakresu.",
+      "already_configured": "Ten adres i port ROTEL są już skonfigurowane.",
+      "cannot_connect": "Urządzenie nie odpowiedziało na zapytanie o zasilanie. Sprawdź adres IP, port i połączenie sieciowe."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Urządzenie ROTEL nie potwierdziło polecenia."
+    },
+    "invalid_source": {
+      "message": "Wybierz jedno z dostępnych źródeł ROTEL."
+    },
+    "volume_limit": {
+      "message": "Wybierz głośność od 0 do {maximum} w jednostkach ROTEL."
+    }
+  }
+}

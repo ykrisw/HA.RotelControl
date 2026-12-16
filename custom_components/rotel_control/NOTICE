@@ -1,0 +1,9 @@
+HA.RotelControl
+Portions derived from Rotel-RA-1572 by k4Mr3
+https://github.com/k4Mr3/Rotel-RA-1572
+Original work and modifications distributed under the Apache License, Version 2.0.
+
+protocol.py and media_player.py adapt the upstream command vocabulary, source
+mapping, and player state model. This project rewrites TCP supervision and HA
+entry lifecycle and implements a self-contained HA frontend panel. It includes
+no custom:button-card code.

@@ -1,0 +1,13 @@
+{
+  "domain": "rotel_control",
+  "name": "HA.RotelControl",
+  "codeowners": ["@ykrisw"],
+  "config_flow": true,
+  "dependencies": ["frontend"],
+  "documentation": "https://github.com/ykrisw/HA.RotelControl",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ykrisw/HA.RotelControl/issues",
+  "requirements": [],
+  "version": "1.0.0-preview.1"
+}
