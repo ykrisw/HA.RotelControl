@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar a ROTEL",
+        "data": {
+          "host": "Dirección IP del dispositivo ROTEL",
+          "port": "Puerto TCP",
+          "max_volume": "Volumen máximo (1–96)",
+          "create_panel": "Crear automáticamente el panel de control",
+          "show_sidebar": "Mostrar el panel en la barra lateral de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Ingresa una dirección IP unicast válida.",
+      "invalid_number": "Ingresa un número entero dentro del rango permitido.",
+      "already_configured": "Esta dirección y puerto de ROTEL ya están configurados.",
+      "cannot_connect": "El dispositivo no respondió a la consulta del estado de encendido. Verifica la dirección IP, el puerto y la conexión de red."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configuración de ROTEL",
+        "data": {
+          "host": "Dirección IP del dispositivo ROTEL",
+          "port": "Puerto TCP",
+          "max_volume": "Volumen máximo (1–96)",
+          "create_panel": "Crear automáticamente el panel de control",
+          "show_sidebar": "Mostrar el panel en la barra lateral de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Ingresa una dirección IP unicast válida.",
+      "invalid_number": "Ingresa un número entero dentro del rango permitido.",
+      "already_configured": "Esta dirección y puerto de ROTEL ya están configurados.",
+      "cannot_connect": "El dispositivo no respondió a la consulta del estado de encendido. Verifica la dirección IP, el puerto y la conexión de red."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "No se pudo confirmar el comando de ROTEL."
+    },
+    "invalid_source": {
+      "message": "Selecciona una de las fuentes de ROTEL disponibles."
+    },
+    "volume_limit": {
+      "message": "Elige un volumen de 0 a {maximum} en unidades ROTEL."
+    }
+  }
+}

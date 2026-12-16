@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecta amb ROTEL",
+        "data": {
+          "host": "Adreça IP del dispositiu ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Volum màxim (1–96)",
+          "create_panel": "Crea automàticament el tauler de control",
+          "show_sidebar": "Mostra el tauler a la barra lateral de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introdueix una adreça IP d’unidifusió vàlida.",
+      "invalid_number": "Introdueix un nombre enter dins de l’interval permès.",
+      "already_configured": "Aquesta adreça i aquest port de ROTEL ja estan configurats.",
+      "cannot_connect": "El dispositiu no ha respost a la consulta d’engegada. Comprova l’adreça IP, el port i la connexió de xarxa."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configuració de ROTEL",
+        "data": {
+          "host": "Adreça IP del dispositiu ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Volum màxim (1–96)",
+          "create_panel": "Crea automàticament el tauler de control",
+          "show_sidebar": "Mostra el tauler a la barra lateral de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introdueix una adreça IP d’unidifusió vàlida.",
+      "invalid_number": "Introdueix un nombre enter dins de l’interval permès.",
+      "already_configured": "Aquesta adreça i aquest port de ROTEL ja estan configurats.",
+      "cannot_connect": "El dispositiu no ha respost a la consulta d’engegada. Comprova l’adreça IP, el port i la connexió de xarxa."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "No s'ha pogut confirmar l'ordre de ROTEL."
+    },
+    "invalid_source": {
+      "message": "Selecciona una de les fonts ROTEL disponibles."
+    },
+    "volume_limit": {
+      "message": "Tria un volum de 0 a {maximum} en unitats ROTEL."
+    }
+  }
+}

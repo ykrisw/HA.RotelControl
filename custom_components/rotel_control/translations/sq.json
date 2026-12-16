@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lidhu me ROTEL",
+        "data": {
+          "host": "Adresa IP e pajisjes ROTEL",
+          "port": "Porta TCP",
+          "max_volume": "Volumi maksimal (1–96)",
+          "create_panel": "Krijo automatikisht panelin e kontrollit",
+          "show_sidebar": "Shfaq panelin në shiritin anësor të Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Vendosni një adresë IP unicast të vlefshme.",
+      "invalid_number": "Vendosni një numër të plotë në intervalin e lejuar.",
+      "already_configured": "Kjo adresë dhe portë e ROTEL janë konfiguruar tashmë.",
+      "cannot_connect": "Pajisja nuk iu përgjigj kërkesës për gjendjen e ndezjes. Kontrolloni adresën IP, portën dhe lidhjen me rrjetin."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cilësimet e ROTEL",
+        "data": {
+          "host": "Adresa IP e pajisjes ROTEL",
+          "port": "Porta TCP",
+          "max_volume": "Volumi maksimal (1–96)",
+          "create_panel": "Krijo automatikisht panelin e kontrollit",
+          "show_sidebar": "Shfaq panelin në shiritin anësor të Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Vendosni një adresë IP unicast të vlefshme.",
+      "invalid_number": "Vendosni një numër të plotë në intervalin e lejuar.",
+      "already_configured": "Kjo adresë dhe portë e ROTEL janë konfiguruar tashmë.",
+      "cannot_connect": "Pajisja nuk iu përgjigj kërkesës për gjendjen e ndezjes. Kontrolloni adresën IP, portën dhe lidhjen me rrjetin."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Komanda ROTEL nuk mund të konfirmohej."
+    },
+    "invalid_source": {
+      "message": "Zgjidhni një nga burimet e disponueshme ROTEL."
+    },
+    "volume_limit": {
+      "message": "Zgjidhni një volum nga 0 deri në {maximum} në njësi ROTEL."
+    }
+  }
+}

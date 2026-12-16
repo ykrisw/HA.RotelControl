@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar con ROTEL",
+        "data": {
+          "host": "Enderezo IP do dispositivo ROTEL",
+          "port": "Porto TCP",
+          "max_volume": "Volume máximo (1–96)",
+          "create_panel": "Crear automaticamente o panel de control",
+          "show_sidebar": "Amosar o panel na barra lateral de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introduce un enderezo IP unicast válido.",
+      "invalid_number": "Introduce un número enteiro no intervalo permitido.",
+      "already_configured": "Este enderezo e porto de ROTEL xa están configurados.",
+      "cannot_connect": "O dispositivo non respondeu á consulta do estado de acendido. Comproba o enderezo IP, o porto e a conexión de rede."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Axustes de ROTEL",
+        "data": {
+          "host": "Enderezo IP do dispositivo ROTEL",
+          "port": "Porto TCP",
+          "max_volume": "Volume máximo (1–96)",
+          "create_panel": "Crear automaticamente o panel de control",
+          "show_sidebar": "Amosar o panel na barra lateral de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introduce un enderezo IP unicast válido.",
+      "invalid_number": "Introduce un número enteiro no intervalo permitido.",
+      "already_configured": "Este enderezo e porto de ROTEL xa están configurados.",
+      "cannot_connect": "O dispositivo non respondeu á consulta do estado de acendido. Comproba o enderezo IP, o porto e a conexión de rede."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Non se puido confirmar a orde de ROTEL."
+    },
+    "invalid_source": {
+      "message": "Escolle unha das fontes ROTEL dispoñibles."
+    },
+    "volume_limit": {
+      "message": "Escolle un volume de 0 a {maximum} en unidades ROTEL."
+    }
+  }
+}

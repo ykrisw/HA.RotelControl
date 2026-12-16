@@ -1,14 +1,16 @@
 # HA.RotelControl
 
-**1.0.0 Preview 1** · Home Assistant Core **2026.12.2** · Apache 2.0
+**1.0.0 Preview 2** · Home Assistant Core **2026.12.2** · Apache 2.0
 
 [Polski](#polski) · [English](#english)
 
 ## Polski
 
 HA.RotelControl steruje urządzeniem ROTEL przez lokalne połączenie TCP.
-Panel obsługuje zasilanie, wybór źródła, głośność 0–96, wyciszenie i odczyt
-częstotliwości cyfrowej. Model docelowy to RC‑1572MKII. Preview 1 sprawdzono
+Panel, kreator i ustawienia używają języka interfejsu Home Assistant.
+Angielski jest językiem awaryjnym. Panel obsługuje zasilanie, wybór źródła,
+głośność 0–96, wyciszenie i odczyt częstotliwości cyfrowej. Wyświetla MIN
+przy 0 oraz MAX przy 96. Model docelowy to RC‑1572MKII. Preview 2 sprawdzono
 z symulatorem.
 
 [Próba na fizycznym HA i powrót do starej integracji](docs/preview-1-migracja.md).
@@ -51,14 +53,16 @@ Polecenie wysłane bez potwierdzenia nie zostanie automatycznie ponowione.
 
 ## English
 
-HA.RotelControl operates a ROTEL device on the local network over TCP. The
-panel supports power, source selection, volume in ROTEL units from 0 to 96,
-mute, and digital sample rate. The target model is the RC‑1572MKII. Preview 1
+HA.RotelControl operates a ROTEL device on the local network over TCP.
+The panel, setup wizard, and options follow the Home Assistant interface
+language and fall back to English. The panel supports power, source selection,
+volume in ROTEL units from 0 to 96, mute, and digital sample rate. It displays
+MIN at 0 and MAX at 96. The target model is the RC‑1572MKII. Preview 2
 has been exercised against a simulator.
 
 ### Installation and settings
 
-1. Once Preview 1 is available in Marketplace, choose
+1. In Marketplace, choose
    `ykrisw/HA.RotelControl` in the **Integration** category. Use the
    Marketplace menu to add it as a custom repository if needed. Enable
    pre-releases to install the Preview version.

@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vzpostavi povezavo z ROTEL",
+        "data": {
+          "host": "Naslov IP naprave ROTEL",
+          "port": "Vrata TCP",
+          "max_volume": "Največja glasnost (1–96)",
+          "create_panel": "Samodejno ustvari nadzorno ploščo",
+          "show_sidebar": "Prikaži ploščo v stranski vrstici Home Assistanta"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Vnesite veljaven naslov IP za enooddajanje.",
+      "invalid_number": "Vnesite celo število v dovoljenem območju.",
+      "already_configured": "Ta naslov in vrata ROTEL so že nastavljeni.",
+      "cannot_connect": "Naprava ni odgovorila na poizvedbo o stanju napajanja. Preverite naslov IP, vrata in omrežno povezavo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavitve ROTEL",
+        "data": {
+          "host": "Naslov IP naprave ROTEL",
+          "port": "Vrata TCP",
+          "max_volume": "Največja glasnost (1–96)",
+          "create_panel": "Samodejno ustvari nadzorno ploščo",
+          "show_sidebar": "Prikaži ploščo v stranski vrstici Home Assistanta"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Vnesite veljaven naslov IP za enooddajanje.",
+      "invalid_number": "Vnesite celo število v dovoljenem območju.",
+      "already_configured": "Ta naslov in vrata ROTEL so že nastavljeni.",
+      "cannot_connect": "Naprava ni odgovorila na poizvedbo o stanju napajanja. Preverite naslov IP, vrata in omrežno povezavo."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Ukaza za ROTEL ni bilo mogoče potrditi."
+    },
+    "invalid_source": {
+      "message": "Izberite enega od razpoložljivih virov ROTEL."
+    },
+    "volume_limit": {
+      "message": "Izberite glasnost od 0 do {maximum} v enotah ROTEL."
+    }
+  }
+}

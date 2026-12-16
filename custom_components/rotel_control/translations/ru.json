@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Подключение к ROTEL",
+        "data": {
+          "host": "IP-адрес устройства ROTEL",
+          "port": "Порт TCP",
+          "max_volume": "Максимальная громкость (1–96)",
+          "create_panel": "Автоматически создать панель управления",
+          "show_sidebar": "Показывать панель в боковой панели Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Введите действительный одноадресный IP-адрес (unicast).",
+      "invalid_number": "Введите целое число в допустимом диапазоне.",
+      "already_configured": "Этот адрес и порт ROTEL уже настроены.",
+      "cannot_connect": "Устройство не ответило на запрос состояния питания. Проверьте IP-адрес, порт и сетевое подключение."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки ROTEL",
+        "data": {
+          "host": "IP-адрес устройства ROTEL",
+          "port": "Порт TCP",
+          "max_volume": "Максимальная громкость (1–96)",
+          "create_panel": "Автоматически создать панель управления",
+          "show_sidebar": "Показывать панель в боковой панели Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Введите действительный одноадресный IP-адрес (unicast).",
+      "invalid_number": "Введите целое число в допустимом диапазоне.",
+      "already_configured": "Этот адрес и порт ROTEL уже настроены.",
+      "cannot_connect": "Устройство не ответило на запрос состояния питания. Проверьте IP-адрес, порт и сетевое подключение."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Не удалось подтвердить команду ROTEL."
+    },
+    "invalid_source": {
+      "message": "Выберите один из доступных источников ROTEL."
+    },
+    "volume_limit": {
+      "message": "Выберите громкость от 0 до {maximum} в единицах ROTEL."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Izveidot savienojumu ar ROTEL",
+        "data": {
+          "host": "ROTEL ierīces IP adrese",
+          "port": "TCP ports",
+          "max_volume": "Maksimālais skaļums (1–96)",
+          "create_panel": "Automātiski izveidot vadības paneli",
+          "show_sidebar": "Rādīt paneli Home Assistant sānjoslā"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Ievadiet derīgu unicast IP adresi.",
+      "invalid_number": "Ievadiet veselu skaitli atļautajā diapazonā.",
+      "already_configured": "Šī ROTEL adrese un ports jau ir konfigurēti.",
+      "cannot_connect": "Ierīce neatbildēja uz barošanas stāvokļa vaicājumu. Pārbaudiet IP adresi, portu un tīkla savienojumu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL iestatījumi",
+        "data": {
+          "host": "ROTEL ierīces IP adrese",
+          "port": "TCP ports",
+          "max_volume": "Maksimālais skaļums (1–96)",
+          "create_panel": "Automātiski izveidot vadības paneli",
+          "show_sidebar": "Rādīt paneli Home Assistant sānjoslā"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Ievadiet derīgu unicast IP adresi.",
+      "invalid_number": "Ievadiet veselu skaitli atļautajā diapazonā.",
+      "already_configured": "Šī ROTEL adrese un ports jau ir konfigurēti.",
+      "cannot_connect": "Ierīce neatbildēja uz barošanas stāvokļa vaicājumu. Pārbaudiet IP adresi, portu un tīkla savienojumu."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Neizdevās apstiprināt ROTEL komandu."
+    },
+    "invalid_source": {
+      "message": "Izvēlieties vienu no pieejamajiem ROTEL avotiem."
+    },
+    "volume_limit": {
+      "message": "Izvēlieties skaļumu no 0 līdz {maximum} ROTEL vienībām."
+    }
+  }
+}

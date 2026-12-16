@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ceangail le ROTEL",
+        "data": {
+          "host": "Seoladh IP an ghléis ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Uasairde fuaime (1–96)",
+          "create_panel": "Cruthaigh an painéal rialaithe go huathoibríoch",
+          "show_sidebar": "Taispeáin an painéal i mbarra taoibh Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Cuir isteach seoladh IP aontarchurtha bailí.",
+      "invalid_number": "Cuir isteach slánuimhir sa raon ceadaithe.",
+      "already_configured": "Tá an seoladh agus an port ROTEL seo cumraithe cheana féin.",
+      "cannot_connect": "Níor fhreagair an gléas an cheist faoi stádas na cumhachta. Seiceáil an seoladh IP, an port agus an nasc líonra."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Socruithe ROTEL",
+        "data": {
+          "host": "Seoladh IP an ghléis ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Uasairde fuaime (1–96)",
+          "create_panel": "Cruthaigh an painéal rialaithe go huathoibríoch",
+          "show_sidebar": "Taispeáin an painéal i mbarra taoibh Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Cuir isteach seoladh IP aontarchurtha bailí.",
+      "invalid_number": "Cuir isteach slánuimhir sa raon ceadaithe.",
+      "already_configured": "Tá an seoladh agus an port ROTEL seo cumraithe cheana féin.",
+      "cannot_connect": "Níor fhreagair an gléas an cheist faoi stádas na cumhachta. Seiceáil an seoladh IP, an port agus an nasc líonra."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Níorbh fhéidir an t-ordú ROTEL a dheimhniú."
+    },
+    "invalid_source": {
+      "message": "Roghnaigh ceann de na foinsí ROTEL atá ar fáil."
+    },
+    "volume_limit": {
+      "message": "Roghnaigh airde fuaime ó 0 go {maximum} in aonaid ROTEL."
+    }
+  }
+}

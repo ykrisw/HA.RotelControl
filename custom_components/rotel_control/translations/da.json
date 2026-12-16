@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opret forbindelse til ROTEL",
+        "data": {
+          "host": "ROTEL-enhedens IP-adresse",
+          "port": "TCP-port",
+          "max_volume": "Maksimal lydstyrke (1–96)",
+          "create_panel": "Opret betjeningspanelet automatisk",
+          "show_sidebar": "Vis panelet i sidebjælken i Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Indtast en gyldig unicast-IP-adresse.",
+      "invalid_number": "Indtast et heltal inden for det tilladte interval.",
+      "already_configured": "Denne ROTEL-adresse og -port er allerede konfigureret.",
+      "cannot_connect": "Enheden svarede ikke på forespørgslen om strømstatus. Kontrollér IP-adressen, porten og netværksforbindelsen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-indstillinger",
+        "data": {
+          "host": "ROTEL-enhedens IP-adresse",
+          "port": "TCP-port",
+          "max_volume": "Maksimal lydstyrke (1–96)",
+          "create_panel": "Opret betjeningspanelet automatisk",
+          "show_sidebar": "Vis panelet i sidebjælken i Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Indtast en gyldig unicast-IP-adresse.",
+      "invalid_number": "Indtast et heltal inden for det tilladte interval.",
+      "already_configured": "Denne ROTEL-adresse og -port er allerede konfigureret.",
+      "cannot_connect": "Enheden svarede ikke på forespørgslen om strømstatus. Kontrollér IP-adressen, porten og netværksforbindelsen."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL-kommandoen kunne ikke bekræftes."
+    },
+    "invalid_source": {
+      "message": "Vælg en af de tilgængelige ROTEL-kilder."
+    },
+    "volume_limit": {
+      "message": "Vælg en lydstyrke fra 0 til {maximum} i ROTEL-enheder."
+    }
+  }
+}

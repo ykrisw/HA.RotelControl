@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Csatlakozás a ROTEL eszközhöz",
+        "data": {
+          "host": "A ROTEL eszköz IP-címe",
+          "port": "TCP-port",
+          "max_volume": "Legnagyobb hangerő (1–96)",
+          "create_panel": "A vezérlőpanel automatikus létrehozása",
+          "show_sidebar": "A panel megjelenítése a Home Assistant oldalsávján"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Adjon meg egy érvényes unicast IP-címet.",
+      "invalid_number": "Adjon meg egy egész számot a megengedett tartományban.",
+      "already_configured": "Ez a ROTEL-cím és -port már be van állítva.",
+      "cannot_connect": "Az eszköz nem válaszolt a bekapcsolási állapot lekérdezésére. Ellenőrizze az IP-címet, a portot és a hálózati kapcsolatot."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-beállítások",
+        "data": {
+          "host": "A ROTEL eszköz IP-címe",
+          "port": "TCP-port",
+          "max_volume": "Legnagyobb hangerő (1–96)",
+          "create_panel": "A vezérlőpanel automatikus létrehozása",
+          "show_sidebar": "A panel megjelenítése a Home Assistant oldalsávján"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Adjon meg egy érvényes unicast IP-címet.",
+      "invalid_number": "Adjon meg egy egész számot a megengedett tartományban.",
+      "already_configured": "Ez a ROTEL-cím és -port már be van állítva.",
+      "cannot_connect": "Az eszköz nem válaszolt a bekapcsolási állapot lekérdezésére. Ellenőrizze az IP-címet, a portot és a hálózati kapcsolatot."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "A ROTEL-parancsot nem sikerült megerősíteni."
+    },
+    "invalid_source": {
+      "message": "Válasszon az elérhető ROTEL-források közül."
+    },
+    "volume_limit": {
+      "message": "Válasszon 0 és {maximum} közötti hangerőt ROTEL-egységekben."
+    }
+  }
+}

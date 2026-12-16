@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROTEL에 연결",
+        "data": {
+          "host": "ROTEL 기기의 IP 주소",
+          "port": "TCP 포트",
+          "max_volume": "최대 음량 (1–96)",
+          "create_panel": "제어 패널 자동 생성",
+          "show_sidebar": "Home Assistant 사이드바에 패널 표시"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "올바른 유니캐스트 IP 주소를 입력하세요.",
+      "invalid_number": "허용 범위 내의 정수를 입력하세요.",
+      "already_configured": "이 ROTEL 주소와 포트는 이미 설정되어 있습니다.",
+      "cannot_connect": "기기가 전원 상태 조회에 응답하지 않았습니다. IP 주소, 포트 및 네트워크 연결을 확인하세요."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL 설정",
+        "data": {
+          "host": "ROTEL 기기의 IP 주소",
+          "port": "TCP 포트",
+          "max_volume": "최대 음량 (1–96)",
+          "create_panel": "제어 패널 자동 생성",
+          "show_sidebar": "Home Assistant 사이드바에 패널 표시"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "올바른 유니캐스트 IP 주소를 입력하세요.",
+      "invalid_number": "허용 범위 내의 정수를 입력하세요.",
+      "already_configured": "이 ROTEL 주소와 포트는 이미 설정되어 있습니다.",
+      "cannot_connect": "기기가 전원 상태 조회에 응답하지 않았습니다. IP 주소, 포트 및 네트워크 연결을 확인하세요."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL 명령을 확인하지 못했습니다."
+    },
+    "invalid_source": {
+      "message": "사용 가능한 ROTEL 입력 중 하나를 선택하세요."
+    },
+    "volume_limit": {
+      "message": "ROTEL 단위로 0부터 {maximum}까지 음량을 선택하세요."
+    }
+  }
+}

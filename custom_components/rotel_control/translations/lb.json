@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mat ROTEL verbannen",
+        "data": {
+          "host": "IP-Adress vum ROTEL-Apparat",
+          "port": "TCP-Port",
+          "max_volume": "Maximal Lautstäerkt (1–96)",
+          "create_panel": "D'Bedienfeld automatesch erstellen",
+          "show_sidebar": "D'Bedienfeld an der Säiteläischt vun Home Assistant uweisen"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gitt eng valabel Unicast-IP-Adress an.",
+      "invalid_number": "Gitt eng ganz Zuel am erlaabte Beräich an.",
+      "already_configured": "Dës ROTEL-Adress an dëse Port si scho konfiguréiert.",
+      "cannot_connect": "Den Apparat huet net op d'Ufro zum Stroumstatus geäntwert. Kontrolléiert d'IP-Adress, de Port an d'Netzverbindung."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-Astellungen",
+        "data": {
+          "host": "IP-Adress vum ROTEL-Apparat",
+          "port": "TCP-Port",
+          "max_volume": "Maximal Lautstäerkt (1–96)",
+          "create_panel": "D'Bedienfeld automatesch erstellen",
+          "show_sidebar": "D'Bedienfeld an der Säiteläischt vun Home Assistant uweisen"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gitt eng valabel Unicast-IP-Adress an.",
+      "invalid_number": "Gitt eng ganz Zuel am erlaabte Beräich an.",
+      "already_configured": "Dës ROTEL-Adress an dëse Port si scho konfiguréiert.",
+      "cannot_connect": "Den Apparat huet net op d'Ufro zum Stroumstatus geäntwert. Kontrolléiert d'IP-Adress, de Port an d'Netzverbindung."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "De ROTEL-Befeel konnt net confirméiert ginn."
+    },
+    "invalid_source": {
+      "message": "Wielt eng vun de verfügbare ROTEL-Quellen."
+    },
+    "volume_limit": {
+      "message": "Wielt eng Lautstäerkt vun 0 bis {maximum} a ROTEL-Eenheeten."
+    }
+  }
+}

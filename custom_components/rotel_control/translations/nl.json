@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinding maken met ROTEL",
+        "data": {
+          "host": "IP-adres van het ROTEL-apparaat",
+          "port": "TCP-poort",
+          "max_volume": "Maximumvolume (1–96)",
+          "create_panel": "Bedieningspaneel automatisch aanmaken",
+          "show_sidebar": "Paneel tonen in de zijbalk van Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Voer een geldig unicast-IP-adres in.",
+      "invalid_number": "Voer een geheel getal binnen het toegestane bereik in.",
+      "already_configured": "Dit ROTEL-adres en deze poort zijn al ingesteld.",
+      "cannot_connect": "Het apparaat reageerde niet op de vraag naar de aan-uitstatus. Controleer het IP-adres, de poort en de netwerkverbinding."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-instellingen",
+        "data": {
+          "host": "IP-adres van het ROTEL-apparaat",
+          "port": "TCP-poort",
+          "max_volume": "Maximumvolume (1–96)",
+          "create_panel": "Bedieningspaneel automatisch aanmaken",
+          "show_sidebar": "Paneel tonen in de zijbalk van Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Voer een geldig unicast-IP-adres in.",
+      "invalid_number": "Voer een geheel getal binnen het toegestane bereik in.",
+      "already_configured": "Dit ROTEL-adres en deze poort zijn al ingesteld.",
+      "cannot_connect": "Het apparaat reageerde niet op de vraag naar de aan-uitstatus. Controleer het IP-adres, de poort en de netwerkverbinding."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "De ROTEL-opdracht kon niet worden bevestigd."
+    },
+    "invalid_source": {
+      "message": "Selecteer een van de beschikbare ROTEL-bronnen."
+    },
+    "volume_limit": {
+      "message": "Kies een volume van 0 tot {maximum} in ROTEL-eenheden."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectare la ROTEL",
+        "data": {
+          "host": "Adresa IP a dispozitivului ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Volum maxim (1–96)",
+          "create_panel": "Creează automat panoul de control",
+          "show_sidebar": "Afișează panoul în bara laterală Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introduceți o adresă IP unicast validă.",
+      "invalid_number": "Introduceți un număr întreg în intervalul permis.",
+      "already_configured": "Această adresă și acest port ROTEL sunt deja configurate.",
+      "cannot_connect": "Dispozitivul nu a răspuns la interogarea privind starea alimentării. Verificați adresa IP, portul și conexiunea la rețea."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Setări ROTEL",
+        "data": {
+          "host": "Adresa IP a dispozitivului ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Volum maxim (1–96)",
+          "create_panel": "Creează automat panoul de control",
+          "show_sidebar": "Afișează panoul în bara laterală Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introduceți o adresă IP unicast validă.",
+      "invalid_number": "Introduceți un număr întreg în intervalul permis.",
+      "already_configured": "Această adresă și acest port ROTEL sunt deja configurate.",
+      "cannot_connect": "Dispozitivul nu a răspuns la interogarea privind starea alimentării. Verificați adresa IP, portul și conexiunea la rețea."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Comanda ROTEL nu a putut fi confirmată."
+    },
+    "invalid_source": {
+      "message": "Selectați una dintre sursele ROTEL disponibile."
+    },
+    "volume_limit": {
+      "message": "Alegeți un volum de la 0 la {maximum} în unități ROTEL."
+    }
+  }
+}

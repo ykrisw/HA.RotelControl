@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ferbine mei ROTEL",
+        "data": {
+          "host": "IP-adres fan it ROTEL-apparaat",
+          "port": "TCP-poarte",
+          "max_volume": "Maksimaal folume (1–96)",
+          "create_panel": "Meitsje it betsjinningspaniel automatysk",
+          "show_sidebar": "Toan it paniel yn de sydbalke fan Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Fier in jildich unicast-IP-adres yn.",
+      "invalid_number": "Fier in hiel getal yn binnen it tastiene berik.",
+      "already_configured": "Dit ROTEL-adres en dizze poarte binne al ynsteld.",
+      "cannot_connect": "It apparaat hat net reagearre op de fraach nei de stroomstatus. Kontrolearje it IP-adres, de poarte en de netwurkferbining."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-ynstellingen",
+        "data": {
+          "host": "IP-adres fan it ROTEL-apparaat",
+          "port": "TCP-poarte",
+          "max_volume": "Maksimaal folume (1–96)",
+          "create_panel": "Meitsje it betsjinningspaniel automatysk",
+          "show_sidebar": "Toan it paniel yn de sydbalke fan Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Fier in jildich unicast-IP-adres yn.",
+      "invalid_number": "Fier in hiel getal yn binnen it tastiene berik.",
+      "already_configured": "Dit ROTEL-adres en dizze poarte binne al ynsteld.",
+      "cannot_connect": "It apparaat hat net reagearre op de fraach nei de stroomstatus. Kontrolearje it IP-adres, de poarte en de netwurkferbining."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "It ROTEL-kommando koe net befêstige wurde."
+    },
+    "invalid_source": {
+      "message": "Kies ien fan de beskikbere ROTEL-boarnen."
+    },
+    "volume_limit": {
+      "message": "Kies in folume fan 0 oant {maximum} yn ROTEL-ienheden."
+    }
+  }
+}

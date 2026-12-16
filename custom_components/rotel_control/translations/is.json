@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tengjast ROTEL",
+        "data": {
+          "host": "IP-tala ROTEL-tækisins",
+          "port": "TCP-gátt",
+          "max_volume": "Hámarkshljóðstyrkur (1–96)",
+          "create_panel": "Búa sjálfkrafa til stjórnborðið",
+          "show_sidebar": "Sýna stjórnborðið í hliðarstiku Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Sláðu inn gilt einsendingar-IP-vistfang.",
+      "invalid_number": "Sláðu inn heiltölu innan leyfilegs bils.",
+      "already_configured": "Þessi ROTEL-IP-tala og gátt eru þegar stilltar.",
+      "cannot_connect": "Tækið svaraði ekki fyrirspurn um aflstöðu. Athugaðu IP-tölu, gátt og nettengingu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stillingar ROTEL",
+        "data": {
+          "host": "IP-tala ROTEL-tækisins",
+          "port": "TCP-gátt",
+          "max_volume": "Hámarkshljóðstyrkur (1–96)",
+          "create_panel": "Búa sjálfkrafa til stjórnborðið",
+          "show_sidebar": "Sýna stjórnborðið í hliðarstiku Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Sláðu inn gilt einsendingar-IP-vistfang.",
+      "invalid_number": "Sláðu inn heiltölu innan leyfilegs bils.",
+      "already_configured": "Þessi ROTEL-IP-tala og gátt eru þegar stilltar.",
+      "cannot_connect": "Tækið svaraði ekki fyrirspurn um aflstöðu. Athugaðu IP-tölu, gátt og nettengingu."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Ekki tókst að staðfesta ROTEL-skipunina."
+    },
+    "invalid_source": {
+      "message": "Veldu einn af tiltækum hljóðgjöfum ROTEL."
+    },
+    "volume_limit": {
+      "message": "Veldu hljóðstyrk frá 0 til {maximum} í ROTEL-einingum."
+    }
+  }
+}
