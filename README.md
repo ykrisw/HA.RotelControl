@@ -22,9 +22,7 @@ z symulatorem.
 3. W **Ustawienia → Urządzenia oraz usługi → Dodaj integrację** wybierz
    **HA.RotelControl**. Podaj IP i port TCP skonfigurowane w urządzeniu.
    Limit głośności domyślnie wynosi 96. Panel i pozycja w menu bocznym są
-   domyślnie włączone. Jeśli wybór integracji nie otworzy formularza, użyj
-   ścieżki `/config/integrations/dashboard/add?domain=rotel_control` pod
-   adresem swojego Home Assistant.
+   domyślnie włączone.
 4. Aby później zmienić IP, port, limit lub ustawienia panelu, otwórz
    **Konfiguruj** na wpisie integracji. Wyłączenie menu bocznego pozostawia
    panel dostępny pod dotychczasowym adresem. Wyłączenie tworzenia panelu
@@ -66,9 +64,7 @@ has been exercised against a simulator.
 3. In **Settings → Devices & services → Add integration**, choose
    **HA.RotelControl**. Enter the IP address and TCP port configured on the
    device. Maximum volume defaults to 96. The panel and its sidebar entry
-   are enabled by default. If the integration picker closes before the form
-   opens, use `/config/integrations/dashboard/add?domain=rotel_control` on
-   your Home Assistant instance.
+   are enabled by default.
 4. Open **Configure** on the integration entry to edit these settings.
    Hiding the sidebar entry preserves the panel's URL. Turning off panel
    creation removes the panel associated with the entry.
