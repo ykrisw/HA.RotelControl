@@ -1,0 +1,127 @@
+"""Home Assistant configuration flows for HA.RotelControl."""
+
+from ipaddress import ip_address
+
+import probatio
+from homeassistant import config_entries
+from homeassistant.const import CONF_HOST, CONF_PORT
+from homeassistant.helpers import selector
+
+from .const import (
+    CONF_CREATE_PANEL,
+    CONF_MAX_VOLUME,
+    CONF_SHOW_SIDEBAR,
+    DEFAULTS,
+    DOMAIN,
+    MAX_VOLUME,
+)
+from .protocol import CommunicationError, probe
+
+
+def _schema(values):
+    return probatio.Schema(
+        {
+            probatio.Required(CONF_HOST): selector.TextSelector(),
+            probatio.Required(CONF_PORT): selector.NumberSelector(
+                selector.NumberSelectorConfig(min=1, max=65535, mode="box")
+            ),
+            probatio.Required(
+                CONF_MAX_VOLUME, default=values[CONF_MAX_VOLUME]
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(min=1, max=MAX_VOLUME, mode="box")
+            ),
+            probatio.Required(
+                CONF_CREATE_PANEL, default=values[CONF_CREATE_PANEL]
+            ): selector.BooleanSelector(),
+            probatio.Required(
+                CONF_SHOW_SIDEBAR, default=values[CONF_SHOW_SIDEBAR]
+            ): selector.BooleanSelector(),
+        }
+    )
+
+
+async def _validate(hass, values, current=None):
+    errors = {}
+    try:
+        host = ip_address(values[CONF_HOST].strip())
+        if host.is_unspecified or host.is_multicast:
+            raise ValueError
+        values[CONF_HOST] = str(host)
+    except ValueError:
+        errors[CONF_HOST] = "invalid_ip"
+
+    for key, upper in ((CONF_PORT, 65535), (CONF_MAX_VOLUME, MAX_VOLUME)):
+        number = values[key]
+        if not 1 <= number <= upper or number % 1:
+            errors[key] = "invalid_number"
+        else:
+            values[key] = int(number)
+    if errors:
+        return errors
+
+    endpoint = (values[CONF_HOST], values[CONF_PORT])
+
+    def duplicate():
+        return any(
+            entry is not current
+            and (settings[CONF_HOST], settings[CONF_PORT]) == endpoint
+            for entry in hass.config_entries.async_entries(DOMAIN)
+            if (settings := entry.data | entry.options)
+        )
+
+    if duplicate():
+        return {"base": "already_configured"}
+    if current is None or any(
+        (current.data | current.options)[key] != values[key]
+        for key in (CONF_HOST, CONF_PORT)
+    ):
+        try:
+            await probe(*endpoint)
+        except CommunicationError:
+            return {"base": "cannot_connect"}
+    return {"base": "already_configured"} if duplicate() else {}
+
+
+class RotelConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    """Create a config entry after verifying the device."""
+
+    VERSION = 1
+
+    async def async_step_user(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            user_input = dict(user_input)
+            if not (errors := await _validate(self.hass, user_input)):
+                return self.async_create_entry(title="ROTEL", data=user_input)
+        return self.async_show_form(
+            step_id="user",
+            data_schema=self.add_suggested_values_to_schema(
+                _schema(DEFAULTS), user_input
+            ),
+            errors=errors,
+        )
+
+    @staticmethod
+    def async_get_options_flow(config_entry):
+        return RotelOptionsFlow()
+
+
+class RotelOptionsFlow(config_entries.OptionsFlowWithReload):
+    """Change the endpoint, volume cap, and panel preferences."""
+
+    async def async_step_init(self, user_input=None):
+        values = DEFAULTS | self.config_entry.data | self.config_entry.options
+        errors = {}
+        if user_input is not None:
+            user_input = dict(user_input)
+            if not (
+                errors := await _validate(self.hass, user_input, self.config_entry)
+            ):
+                return self.async_create_entry(title="", data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(
+                _schema(values), user_input or values
+            ),
+            errors=errors,
+        )
