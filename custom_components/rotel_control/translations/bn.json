@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROTEL-এ সংযোগ করুন",
+        "data": {
+          "host": "ROTEL ডিভাইসের IP ঠিকানা",
+          "port": "TCP পোর্ট",
+          "max_volume": "সর্বোচ্চ ভলিউম (1–96)",
+          "create_panel": "নিয়ন্ত্রণ প্যানেল স্বয়ংক্রিয়ভাবে তৈরি করুন",
+          "show_sidebar": "Home Assistant-এর সাইডবারে প্যানেল দেখান"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "একটি বৈধ ইউনিকাস্ট IP ঠিকানা দিন।",
+      "invalid_number": "অনুমোদিত সীমার মধ্যে একটি পূর্ণসংখ্যা দিন।",
+      "already_configured": "ROTEL-এর এই ঠিকানা ও পোর্ট ইতিমধ্যেই কনফিগার করা আছে।",
+      "cannot_connect": "ROTEL ডিভাইস পাওয়ার-সংক্রান্ত প্রশ্নের উত্তর দেয়নি। IP ঠিকানা, পোর্ট ও নেটওয়ার্ক সংযোগ পরীক্ষা করুন।"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL সেটিংস",
+        "data": {
+          "host": "ROTEL ডিভাইসের IP ঠিকানা",
+          "port": "TCP পোর্ট",
+          "max_volume": "সর্বোচ্চ ভলিউম (1–96)",
+          "create_panel": "নিয়ন্ত্রণ প্যানেল স্বয়ংক্রিয়ভাবে তৈরি করুন",
+          "show_sidebar": "Home Assistant-এর সাইডবারে প্যানেল দেখান"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "একটি বৈধ ইউনিকাস্ট IP ঠিকানা দিন।",
+      "invalid_number": "অনুমোদিত সীমার মধ্যে একটি পূর্ণসংখ্যা দিন।",
+      "already_configured": "ROTEL-এর এই ঠিকানা ও পোর্ট ইতিমধ্যেই কনফিগার করা আছে।",
+      "cannot_connect": "ROTEL ডিভাইস পাওয়ার-সংক্রান্ত প্রশ্নের উত্তর দেয়নি। IP ঠিকানা, পোর্ট ও নেটওয়ার্ক সংযোগ পরীক্ষা করুন।"
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL কমান্ডটি নিশ্চিত করা যায়নি।"
+    },
+    "invalid_source": {
+      "message": "উপলভ্য ROTEL উৎসগুলোর একটি বেছে নিন।"
+    },
+    "volume_limit": {
+      "message": "ROTEL এককে 0 থেকে {maximum} পর্যন্ত ভলিউম বেছে নিন।"
+    }
+  }
+}

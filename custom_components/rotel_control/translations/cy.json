@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cysylltu â ROTEL",
+        "data": {
+          "host": "Cyfeiriad IP y ddyfais ROTEL",
+          "port": "Porth TCP",
+          "max_volume": "Lefel sain uchaf (1–96)",
+          "create_panel": "Creu’r panel rheoli’n awtomatig",
+          "show_sidebar": "Dangos y panel ym mar ochr Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Rhowch gyfeiriad IP uncast dilys.",
+      "invalid_number": "Rhowch rif cyfan o fewn yr ystod a ganiateir.",
+      "already_configured": "Mae’r cyfeiriad a’r porth ROTEL hyn eisoes wedi’u ffurfweddu.",
+      "cannot_connect": "Ni ymatebodd y ddyfais i ymholiad pŵer ROTEL. Gwiriwch y cyfeiriad IP, y porth a’r cysylltiad rhwydwaith."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gosodiadau ROTEL",
+        "data": {
+          "host": "Cyfeiriad IP y ddyfais ROTEL",
+          "port": "Porth TCP",
+          "max_volume": "Lefel sain uchaf (1–96)",
+          "create_panel": "Creu’r panel rheoli’n awtomatig",
+          "show_sidebar": "Dangos y panel ym mar ochr Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Rhowch gyfeiriad IP uncast dilys.",
+      "invalid_number": "Rhowch rif cyfan o fewn yr ystod a ganiateir.",
+      "already_configured": "Mae’r cyfeiriad a’r porth ROTEL hyn eisoes wedi’u ffurfweddu.",
+      "cannot_connect": "Ni ymatebodd y ddyfais i ymholiad pŵer ROTEL. Gwiriwch y cyfeiriad IP, y porth a’r cysylltiad rhwydwaith."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Ni ellid cadarnhau’r gorchymyn ROTEL."
+    },
+    "invalid_source": {
+      "message": "Dewiswch un o’r ffynonellau ROTEL sydd ar gael."
+    },
+    "volume_limit": {
+      "message": "Dewiswch lefel sain o 0 i {maximum} mewn unedau ROTEL."
+    }
+  }
+}

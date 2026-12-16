@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROTEL से कनेक्ट करें",
+        "data": {
+          "host": "ROTEL डिवाइस का IP पता",
+          "port": "TCP पोर्ट",
+          "max_volume": "अधिकतम वॉल्यूम (1–96)",
+          "create_panel": "कंट्रोल पैनल अपने आप बनाएँ",
+          "show_sidebar": "Home Assistant की साइडबार में पैनल दिखाएँ"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "मान्य यूनिकास्ट IP पता दर्ज करें।",
+      "invalid_number": "अनुमत सीमा में एक पूर्णांक दर्ज करें।",
+      "already_configured": "ROTEL का यह पता और पोर्ट पहले से कॉन्फ़िगर हैं।",
+      "cannot_connect": "डिवाइस ने पावर की स्थिति के अनुरोध का जवाब नहीं दिया। IP पता, पोर्ट और नेटवर्क कनेक्शन जाँचें।"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL सेटिंग्स",
+        "data": {
+          "host": "ROTEL डिवाइस का IP पता",
+          "port": "TCP पोर्ट",
+          "max_volume": "अधिकतम वॉल्यूम (1–96)",
+          "create_panel": "कंट्रोल पैनल अपने आप बनाएँ",
+          "show_sidebar": "Home Assistant की साइडबार में पैनल दिखाएँ"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "मान्य यूनिकास्ट IP पता दर्ज करें।",
+      "invalid_number": "अनुमत सीमा में एक पूर्णांक दर्ज करें।",
+      "already_configured": "ROTEL का यह पता और पोर्ट पहले से कॉन्फ़िगर हैं।",
+      "cannot_connect": "डिवाइस ने पावर की स्थिति के अनुरोध का जवाब नहीं दिया। IP पता, पोर्ट और नेटवर्क कनेक्शन जाँचें।"
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL कमांड की पुष्टि नहीं हो सकी।"
+    },
+    "invalid_source": {
+      "message": "उपलब्ध ROTEL स्रोतों में से एक चुनें।"
+    },
+    "volume_limit": {
+      "message": "ROTEL इकाइयों में 0 से {maximum} तक का वॉल्यूम चुनें।"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konekti al ROTEL",
+        "data": {
+          "host": "IP-adreso de la aparato ROTEL",
+          "port": "TCP-pordo",
+          "max_volume": "Maksimuma laŭteco (1–96)",
+          "create_panel": "Aŭtomate krei la regpanelon",
+          "show_sidebar": "Montri la panelon en la flanka breto de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enigu validan unudissendan IP-adreson.",
+      "invalid_number": "Enigu entjeron en la permesita intervalo.",
+      "already_configured": "Ĉi tiu ROTEL-adreso kaj pordo jam estas agorditaj.",
+      "cannot_connect": "La aparato ne respondis al la demando pri la elektrostatuso. Kontrolu la IP-adreson, la pordon kaj la retkonekton."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Agordoj de ROTEL",
+        "data": {
+          "host": "IP-adreso de la aparato ROTEL",
+          "port": "TCP-pordo",
+          "max_volume": "Maksimuma laŭteco (1–96)",
+          "create_panel": "Aŭtomate krei la regpanelon",
+          "show_sidebar": "Montri la panelon en la flanka breto de Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enigu validan unudissendan IP-adreson.",
+      "invalid_number": "Enigu entjeron en la permesita intervalo.",
+      "already_configured": "Ĉi tiu ROTEL-adreso kaj pordo jam estas agorditaj.",
+      "cannot_connect": "La aparato ne respondis al la demando pri la elektrostatuso. Kontrolu la IP-adreson, la pordon kaj la retkonekton."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Ne eblis konfirmi la ROTEL-komandon."
+    },
+    "invalid_source": {
+      "message": "Elektu unu el la disponeblaj ROTEL-fontoj."
+    },
+    "volume_limit": {
+      "message": "Elektu laŭtecon de 0 ĝis {maximum} en ROTEL-unuoj."
+    }
+  }
+}

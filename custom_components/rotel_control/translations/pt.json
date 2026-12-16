@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar a ROTEL",
+        "data": {
+          "host": "Endereço IP do dispositivo ROTEL",
+          "port": "Porta TCP",
+          "max_volume": "Volume máximo (1–96)",
+          "create_panel": "Criar automaticamente o painel de controlo",
+          "show_sidebar": "Mostrar o painel na barra lateral do Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introduza um endereço IP unicast válido.",
+      "invalid_number": "Introduza um número inteiro dentro do intervalo permitido.",
+      "already_configured": "Este endereço e esta porta do ROTEL já estão configurados.",
+      "cannot_connect": "O dispositivo não respondeu ao pedido de estado de alimentação. Verifique o endereço IP, a porta e a ligação à rede."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Definições do ROTEL",
+        "data": {
+          "host": "Endereço IP do dispositivo ROTEL",
+          "port": "Porta TCP",
+          "max_volume": "Volume máximo (1–96)",
+          "create_panel": "Criar automaticamente o painel de controlo",
+          "show_sidebar": "Mostrar o painel na barra lateral do Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Introduza um endereço IP unicast válido.",
+      "invalid_number": "Introduza um número inteiro dentro do intervalo permitido.",
+      "already_configured": "Este endereço e esta porta do ROTEL já estão configurados.",
+      "cannot_connect": "O dispositivo não respondeu ao pedido de estado de alimentação. Verifique o endereço IP, a porta e a ligação à rede."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Não foi possível confirmar o comando ROTEL."
+    },
+    "invalid_source": {
+      "message": "Selecione uma das fontes disponíveis do ROTEL."
+    },
+    "volume_limit": {
+      "message": "Escolha um volume entre 0 e {maximum} em unidades ROTEL."
+    }
+  }
+}

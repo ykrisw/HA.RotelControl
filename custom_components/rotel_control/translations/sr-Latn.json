@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Povezivanje sa uređajem ROTEL",
+        "data": {
+          "host": "IP adresa uređaja ROTEL",
+          "port": "TCP port",
+          "max_volume": "Maksimalna jačina zvuka (1–96)",
+          "create_panel": "Automatski napravi kontrolnu tablu",
+          "show_sidebar": "Prikaži tablu na bočnoj traci Home Assistant-a"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Unesite ispravnu jednoodredišnu (unicast) IP adresu.",
+      "invalid_number": "Unesite ceo broj u dozvoljenom opsegu.",
+      "already_configured": "Ova adresa i port uređaja ROTEL već su podešeni.",
+      "cannot_connect": "Uređaj nije odgovorio na upit o stanju napajanja. Proverite IP adresu, port i mrežnu vezu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Podešavanja uređaja ROTEL",
+        "data": {
+          "host": "IP adresa uređaja ROTEL",
+          "port": "TCP port",
+          "max_volume": "Maksimalna jačina zvuka (1–96)",
+          "create_panel": "Automatski napravi kontrolnu tablu",
+          "show_sidebar": "Prikaži tablu na bočnoj traci Home Assistant-a"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Unesite ispravnu jednoodredišnu (unicast) IP adresu.",
+      "invalid_number": "Unesite ceo broj u dozvoljenom opsegu.",
+      "already_configured": "Ova adresa i port uređaja ROTEL već su podešeni.",
+      "cannot_connect": "Uređaj nije odgovorio na upit o stanju napajanja. Proverite IP adresu, port i mrežnu vezu."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Naredba za ROTEL nije potvrđena."
+    },
+    "invalid_source": {
+      "message": "Izaberite jedan od dostupnih izvora uređaja ROTEL."
+    },
+    "volume_limit": {
+      "message": "Izaberite jačinu od 0 do {maximum} u jedinicama ROTEL."
+    }
+  }
+}

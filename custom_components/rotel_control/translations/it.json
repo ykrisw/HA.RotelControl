@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti a ROTEL",
+        "data": {
+          "host": "Indirizzo IP del dispositivo ROTEL",
+          "port": "Porta TCP",
+          "max_volume": "Volume massimo (1–96)",
+          "create_panel": "Crea automaticamente il pannello di controllo",
+          "show_sidebar": "Mostra il pannello nella barra laterale di Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Inserisci un indirizzo IP unicast valido.",
+      "invalid_number": "Inserisci un numero intero nell’intervallo consentito.",
+      "already_configured": "Questo indirizzo e questa porta ROTEL sono già configurati.",
+      "cannot_connect": "Il dispositivo non ha risposto alla richiesta sullo stato di accensione. Controlla l’indirizzo IP, la porta e la connessione di rete."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni ROTEL",
+        "data": {
+          "host": "Indirizzo IP del dispositivo ROTEL",
+          "port": "Porta TCP",
+          "max_volume": "Volume massimo (1–96)",
+          "create_panel": "Crea automaticamente il pannello di controllo",
+          "show_sidebar": "Mostra il pannello nella barra laterale di Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Inserisci un indirizzo IP unicast valido.",
+      "invalid_number": "Inserisci un numero intero nell’intervallo consentito.",
+      "already_configured": "Questo indirizzo e questa porta ROTEL sono già configurati.",
+      "cannot_connect": "Il dispositivo non ha risposto alla richiesta sullo stato di accensione. Controlla l’indirizzo IP, la porta e la connessione di rete."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Impossibile confermare il comando ROTEL."
+    },
+    "invalid_source": {
+      "message": "Seleziona una delle sorgenti ROTEL disponibili."
+    },
+    "volume_limit": {
+      "message": "Scegli un volume da 0 a {maximum} in unità ROTEL."
+    }
+  }
+}

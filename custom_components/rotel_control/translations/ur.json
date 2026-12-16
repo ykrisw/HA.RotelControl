@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROTEL سے منسلک کریں",
+        "data": {
+          "host": "ROTEL آلے کا IP پتہ",
+          "port": "TCP پورٹ",
+          "max_volume": "زیادہ سے زیادہ آواز (1–96)",
+          "create_panel": "کنٹرول پینل خودکار طور پر بنائیں",
+          "show_sidebar": "پینل Home Assistant کی سائیڈ بار میں دکھائیں"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "ایک درست یونیکاسٹ IP پتہ درج کریں۔",
+      "invalid_number": "مجاز حد کے اندر ایک صحیح عدد درج کریں۔",
+      "already_configured": "یہ ROTEL پتہ اور پورٹ پہلے سے ترتیب دیے گئے ہیں۔",
+      "cannot_connect": "آلے نے پاور کی حالت کی درخواست کا جواب نہیں دیا۔ IP پتہ، پورٹ اور نیٹ ورک کنکشن چیک کریں۔"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL کی ترتیبات",
+        "data": {
+          "host": "ROTEL آلے کا IP پتہ",
+          "port": "TCP پورٹ",
+          "max_volume": "زیادہ سے زیادہ آواز (1–96)",
+          "create_panel": "کنٹرول پینل خودکار طور پر بنائیں",
+          "show_sidebar": "پینل Home Assistant کی سائیڈ بار میں دکھائیں"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "ایک درست یونیکاسٹ IP پتہ درج کریں۔",
+      "invalid_number": "مجاز حد کے اندر ایک صحیح عدد درج کریں۔",
+      "already_configured": "یہ ROTEL پتہ اور پورٹ پہلے سے ترتیب دیے گئے ہیں۔",
+      "cannot_connect": "آلے نے پاور کی حالت کی درخواست کا جواب نہیں دیا۔ IP پتہ، پورٹ اور نیٹ ورک کنکشن چیک کریں۔"
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL کمانڈ کی تصدیق نہیں ہو سکی۔"
+    },
+    "invalid_source": {
+      "message": "دستیاب ROTEL ذرائع میں سے ایک منتخب کریں۔"
+    },
+    "volume_limit": {
+      "message": "ROTEL یونٹس میں 0 سے {maximum} تک آواز کی سطح منتخب کریں۔"
+    }
+  }
+}

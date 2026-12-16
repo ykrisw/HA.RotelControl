@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit ROTEL verbinde",
+        "data": {
+          "host": "IP-Adrässe vom ROTEL-Grät",
+          "port": "TCP-Port",
+          "max_volume": "Maximali Luutstärchi (1–96)",
+          "create_panel": "Bedienfäld automatisch erstelle",
+          "show_sidebar": "Bedienfäld i de Siitelischte vo Home Assistant aazeige"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gib e gültigi Unicast-IP-Adrässe ii.",
+      "invalid_number": "Gib e ganzi Zahl im erlaubte Beriich ii.",
+      "already_configured": "Die ROTEL-Adrässe und de Port sind scho iigrichtet.",
+      "cannot_connect": "S Grät hät nöd uf d Abfrag zum Betriebszustand gantwortet. Prüef d IP-Adrässe, de Port und d Netzverbindig."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-Iistellige",
+        "data": {
+          "host": "IP-Adrässe vom ROTEL-Grät",
+          "port": "TCP-Port",
+          "max_volume": "Maximali Luutstärchi (1–96)",
+          "create_panel": "Bedienfäld automatisch erstelle",
+          "show_sidebar": "Bedienfäld i de Siitelischte vo Home Assistant aazeige"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gib e gültigi Unicast-IP-Adrässe ii.",
+      "invalid_number": "Gib e ganzi Zahl im erlaubte Beriich ii.",
+      "already_configured": "Die ROTEL-Adrässe und de Port sind scho iigrichtet.",
+      "cannot_connect": "S Grät hät nöd uf d Abfrag zum Betriebszustand gantwortet. Prüef d IP-Adrässe, de Port und d Netzverbindig."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "De ROTEL-Befähl hät nöd chönne bestätigt werde."
+    },
+    "invalid_source": {
+      "message": "Wähl eini vo de verfüegbare ROTEL-Quälle."
+    },
+    "volume_limit": {
+      "message": "Wähl e Luutstärchi vo 0 bis {maximum} i ROTEL-Iiheite."
+    }
+  }
+}

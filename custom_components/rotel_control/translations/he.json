@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "התחברות ל־ROTEL",
+        "data": {
+          "host": "כתובת ה־IP של מכשיר ROTEL",
+          "port": "יציאת TCP",
+          "max_volume": "עוצמת קול מרבית (1–96)",
+          "create_panel": "יצירה אוטומטית של לוח הבקרה",
+          "show_sidebar": "הצגת הלוח בסרגל הצד של Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "יש להזין כתובת IP תקפה לשידור יחיד (unicast).",
+      "invalid_number": "יש להזין מספר שלם בטווח המותר.",
+      "already_configured": "כתובת ויציאה אלו של ROTEL כבר מוגדרות.",
+      "cannot_connect": "המכשיר לא השיב לשאילתה על מצב ההפעלה. יש לבדוק את כתובת ה־IP, היציאה והחיבור לרשת."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "הגדרות ROTEL",
+        "data": {
+          "host": "כתובת ה־IP של מכשיר ROTEL",
+          "port": "יציאת TCP",
+          "max_volume": "עוצמת קול מרבית (1–96)",
+          "create_panel": "יצירה אוטומטית של לוח הבקרה",
+          "show_sidebar": "הצגת הלוח בסרגל הצד של Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "יש להזין כתובת IP תקפה לשידור יחיד (unicast).",
+      "invalid_number": "יש להזין מספר שלם בטווח המותר.",
+      "already_configured": "כתובת ויציאה אלו של ROTEL כבר מוגדרות.",
+      "cannot_connect": "המכשיר לא השיב לשאילתה על מצב ההפעלה. יש לבדוק את כתובת ה־IP, היציאה והחיבור לרשת."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "לא ניתן לאמת את פקודת ROTEL."
+    },
+    "invalid_source": {
+      "message": "יש לבחור באחד ממקורות ROTEL הזמינים."
+    },
+    "volume_limit": {
+      "message": "יש לבחור עוצמת קול בין 0 ל־{maximum} ביחידות ROTEL."
+    }
+  }
+}

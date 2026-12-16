@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kople til ROTEL",
+        "data": {
+          "host": "IP-adressa til ROTEL-eininga",
+          "port": "TCP-port",
+          "max_volume": "Høgaste lydstyrke (1–96)",
+          "create_panel": "Opprett kontrollpanelet automatisk",
+          "show_sidebar": "Vis panelet i sidestolpen i Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Skriv inn ei gyldig unicast-IP-adresse.",
+      "invalid_number": "Skriv inn eit heiltal innanfor det tillatne området.",
+      "already_configured": "Denne ROTEL-adressa og -porten er alt sette opp.",
+      "cannot_connect": "Eininga svara ikkje på førespurnaden om straumstatus. Kontroller IP-adressa, porten og nettverkstilkoplinga."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-innstillingar",
+        "data": {
+          "host": "IP-adressa til ROTEL-eininga",
+          "port": "TCP-port",
+          "max_volume": "Høgaste lydstyrke (1–96)",
+          "create_panel": "Opprett kontrollpanelet automatisk",
+          "show_sidebar": "Vis panelet i sidestolpen i Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Skriv inn ei gyldig unicast-IP-adresse.",
+      "invalid_number": "Skriv inn eit heiltal innanfor det tillatne området.",
+      "already_configured": "Denne ROTEL-adressa og -porten er alt sette opp.",
+      "cannot_connect": "Eininga svara ikkje på førespurnaden om straumstatus. Kontroller IP-adressa, porten og nettverkstilkoplinga."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Klarte ikkje å stadfeste ROTEL-kommandoen."
+    },
+    "invalid_source": {
+      "message": "Vel ei av dei tilgjengelege ROTEL-kjeldene."
+    },
+    "volume_limit": {
+      "message": "Vel ei lydstyrke frå 0 til {maximum} i ROTEL-einingar."
+    }
+  }
+}

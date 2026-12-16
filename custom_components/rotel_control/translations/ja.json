@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROTEL に接続",
+        "data": {
+          "host": "ROTEL 機器の IP アドレス",
+          "port": "TCP ポート",
+          "max_volume": "最大音量 (1–96)",
+          "create_panel": "操作パネルを自動で作成",
+          "show_sidebar": "Home Assistant のサイドバーにパネルを表示"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "有効なユニキャスト IP アドレスを入力してください。",
+      "invalid_number": "許容範囲内の整数を入力してください。",
+      "already_configured": "この ROTEL のアドレスとポートはすでに設定されています。",
+      "cannot_connect": "電源状態の問い合わせに機器が応答しませんでした。IP アドレス、ポート、ネットワーク接続を確認してください。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL の設定",
+        "data": {
+          "host": "ROTEL 機器の IP アドレス",
+          "port": "TCP ポート",
+          "max_volume": "最大音量 (1–96)",
+          "create_panel": "操作パネルを自動で作成",
+          "show_sidebar": "Home Assistant のサイドバーにパネルを表示"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "有効なユニキャスト IP アドレスを入力してください。",
+      "invalid_number": "許容範囲内の整数を入力してください。",
+      "already_configured": "この ROTEL のアドレスとポートはすでに設定されています。",
+      "cannot_connect": "電源状態の問い合わせに機器が応答しませんでした。IP アドレス、ポート、ネットワーク接続を確認してください。"
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL のコマンドを確認できませんでした。"
+    },
+    "invalid_source": {
+      "message": "利用可能な ROTEL の入力を選択してください。"
+    },
+    "volume_limit": {
+      "message": "ROTEL の単位で 0 から {maximum} までの音量を選択してください。"
+    }
+  }
+}

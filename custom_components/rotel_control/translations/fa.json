@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "اتصال به ROTEL",
+        "data": {
+          "host": "نشانی IP دستگاه ROTEL",
+          "port": "درگاه TCP",
+          "max_volume": "حداکثر بلندی صدا (1–96)",
+          "create_panel": "ساخت خودکار پنل کنترل",
+          "show_sidebar": "نمایش پنل در نوار کناری Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "یک نشانی IP تک‌پخشی معتبر وارد کنید.",
+      "invalid_number": "یک عدد صحیح در محدودهٔ مجاز وارد کنید.",
+      "already_configured": "این نشانی و درگاه ROTEL از قبل پیکربندی شده است.",
+      "cannot_connect": "دستگاه به پرس‌وجوی وضعیت روشن یا خاموش پاسخ نداد. نشانی IP، درگاه و اتصال شبکه را بررسی کنید."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "تنظیمات ROTEL",
+        "data": {
+          "host": "نشانی IP دستگاه ROTEL",
+          "port": "درگاه TCP",
+          "max_volume": "حداکثر بلندی صدا (1–96)",
+          "create_panel": "ساخت خودکار پنل کنترل",
+          "show_sidebar": "نمایش پنل در نوار کناری Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "یک نشانی IP تک‌پخشی معتبر وارد کنید.",
+      "invalid_number": "یک عدد صحیح در محدودهٔ مجاز وارد کنید.",
+      "already_configured": "این نشانی و درگاه ROTEL از قبل پیکربندی شده است.",
+      "cannot_connect": "دستگاه به پرس‌وجوی وضعیت روشن یا خاموش پاسخ نداد. نشانی IP، درگاه و اتصال شبکه را بررسی کنید."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "فرمان ROTEL تأیید نشد."
+    },
+    "invalid_source": {
+      "message": "یکی از منابع موجود ROTEL را انتخاب کنید."
+    },
+    "volume_limit": {
+      "message": "بلندی صدا را از 0 تا {maximum} واحد ROTEL انتخاب کنید."
+    }
+  }
+}

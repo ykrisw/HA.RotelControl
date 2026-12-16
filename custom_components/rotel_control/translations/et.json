@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ühenda ROTELiga",
+        "data": {
+          "host": "ROTELi seadme IP-aadress",
+          "port": "TCP-port",
+          "max_volume": "Maksimaalne helitugevus (1–96)",
+          "create_panel": "Loo juhtpaneel automaatselt",
+          "show_sidebar": "Kuva paneeli Home Assistanti külgribal"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Sisesta kehtiv üksikedastuse IP-aadress.",
+      "invalid_number": "Sisesta lubatud vahemikus täisarv.",
+      "already_configured": "See ROTELi aadress ja port on juba seadistatud.",
+      "cannot_connect": "Seade ei vastanud toiteoleku päringule. Kontrolli IP-aadressi, porti ja võrguühendust."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTELi seaded",
+        "data": {
+          "host": "ROTELi seadme IP-aadress",
+          "port": "TCP-port",
+          "max_volume": "Maksimaalne helitugevus (1–96)",
+          "create_panel": "Loo juhtpaneel automaatselt",
+          "show_sidebar": "Kuva paneeli Home Assistanti külgribal"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Sisesta kehtiv üksikedastuse IP-aadress.",
+      "invalid_number": "Sisesta lubatud vahemikus täisarv.",
+      "already_configured": "See ROTELi aadress ja port on juba seadistatud.",
+      "cannot_connect": "Seade ei vastanud toiteoleku päringule. Kontrolli IP-aadressi, porti ja võrguühendust."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTELi käsku ei saanud kinnitada."
+    },
+    "invalid_source": {
+      "message": "Vali üks saadaolevatest ROTELi allikatest."
+    },
+    "volume_limit": {
+      "message": "Vali helitugevus vahemikus 0 kuni {maximum} ROTELi ühikut."
+    }
+  }
+}

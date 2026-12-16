@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROTEL’e bağlan",
+        "data": {
+          "host": "ROTEL cihazının IP adresi",
+          "port": "TCP bağlantı noktası",
+          "max_volume": "En yüksek ses düzeyi (1–96)",
+          "create_panel": "Kontrol panelini otomatik oluştur",
+          "show_sidebar": "Paneli Home Assistant kenar çubuğunda göster"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Geçerli bir tek noktaya yayın (unicast) IP adresi girin.",
+      "invalid_number": "İzin verilen aralıkta bir tam sayı girin.",
+      "already_configured": "Bu ROTEL adresi ve bağlantı noktası zaten yapılandırılmış.",
+      "cannot_connect": "Cihaz güç durumu sorgusuna yanıt vermedi. IP adresini, bağlantı noktasını ve ağ bağlantısını kontrol edin."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL ayarları",
+        "data": {
+          "host": "ROTEL cihazının IP adresi",
+          "port": "TCP bağlantı noktası",
+          "max_volume": "En yüksek ses düzeyi (1–96)",
+          "create_panel": "Kontrol panelini otomatik oluştur",
+          "show_sidebar": "Paneli Home Assistant kenar çubuğunda göster"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Geçerli bir tek noktaya yayın (unicast) IP adresi girin.",
+      "invalid_number": "İzin verilen aralıkta bir tam sayı girin.",
+      "already_configured": "Bu ROTEL adresi ve bağlantı noktası zaten yapılandırılmış.",
+      "cannot_connect": "Cihaz güç durumu sorgusuna yanıt vermedi. IP adresini, bağlantı noktasını ve ağ bağlantısını kontrol edin."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL komutu doğrulanamadı."
+    },
+    "invalid_source": {
+      "message": "Kullanılabilir ROTEL kaynaklarından birini seçin."
+    },
+    "volume_limit": {
+      "message": "ROTEL birimleriyle 0 ile {maximum} arasında bir ses düzeyi seçin."
+    }
+  }
+}

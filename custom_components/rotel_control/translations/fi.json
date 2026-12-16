@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Muodosta yhteys ROTELiin",
+        "data": {
+          "host": "ROTEL-laitteen IP-osoite",
+          "port": "TCP-portti",
+          "max_volume": "Suurin äänenvoimakkuus (1–96)",
+          "create_panel": "Luo ohjauspaneeli automaattisesti",
+          "show_sidebar": "Näytä paneeli Home Assistantin sivupalkissa"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Anna kelvollinen unicast-IP-osoite.",
+      "invalid_number": "Anna kokonaisluku sallitulta väliltä.",
+      "already_configured": "Tämä ROTEL-osoite ja -portti on jo määritetty.",
+      "cannot_connect": "Laite ei vastannut virran tilaa koskevaan kyselyyn. Tarkista IP-osoite, portti ja verkkoyhteys."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-asetukset",
+        "data": {
+          "host": "ROTEL-laitteen IP-osoite",
+          "port": "TCP-portti",
+          "max_volume": "Suurin äänenvoimakkuus (1–96)",
+          "create_panel": "Luo ohjauspaneeli automaattisesti",
+          "show_sidebar": "Näytä paneeli Home Assistantin sivupalkissa"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Anna kelvollinen unicast-IP-osoite.",
+      "invalid_number": "Anna kokonaisluku sallitulta väliltä.",
+      "already_configured": "Tämä ROTEL-osoite ja -portti on jo määritetty.",
+      "cannot_connect": "Laite ei vastannut virran tilaa koskevaan kyselyyn. Tarkista IP-osoite, portti ja verkkoyhteys."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ROTEL-komentoa ei voitu vahvistaa."
+    },
+    "invalid_source": {
+      "message": "Valitse jokin käytettävissä olevista ROTEL-lähteistä."
+    },
+    "volume_limit": {
+      "message": "Valitse äänenvoimakkuus väliltä 0–{maximum} ROTEL-yksikköä."
+    }
+  }
+}

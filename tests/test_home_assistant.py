@@ -1,6 +1,7 @@
 """Integration lifecycle tests using HA Core and Marketplace's real installer."""
 
 import json
+import subprocess
 import unittest
 from io import BytesIO
 from pathlib import Path
@@ -36,6 +37,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.http import KEY_HASS
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.setup import async_setup_component
 from probatio import UNDEFINED
 from rotel_simulator import RotelSimulator, wait_for
@@ -121,8 +123,21 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
             repository.data.id = "1"
             marketplace.repositories.register(repository, default=True)
             preview = MANIFEST["version"]
-            previous = "1.0.0-preview.0"
-            archives = {version: package(version) for version in (previous, preview)}
+            previous = "1.0.0-preview.1"
+            previous_commit = "4b2172a8d178d04cb4105e18101c6afa1a7a425f"
+            previous_archive = await hass.async_add_executor_job(
+                subprocess.check_output,
+                [
+                    "git",
+                    "-C",
+                    str(ROOT),
+                    "archive",
+                    "--format=zip",
+                    "--prefix=repository/",
+                    previous_commit,
+                ],
+            )
+            archives = {previous: previous_archive, preview: package(preview)}
             repository.data.last_version = previous
 
             async def fake_download(url, **kwargs):
@@ -152,7 +167,16 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
             ):
                 await repository.async_install_repository(ref=previous)
                 self.assertTrue(installed.is_dir())
-                self.assertTrue((installed / "frontend" / "panel.js").is_file())
+                self.assertEqual(
+                    json.loads((installed / "manifest.json").read_text())["version"],
+                    previous,
+                )
+                self.assertEqual(
+                    (installed / "frontend" / "panel.js").read_bytes(),
+                    RepositoryArchive(previous_archive).read(
+                        f"custom_components/{DOMAIN}/frontend/panel.js"
+                    ),
+                )
 
                 flow = await hass.config_entries.flow.async_init(
                     DOMAIN, context={"source": "user"}
@@ -280,6 +304,11 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     )
                     return True
 
+                config_title = f"component.{DOMAIN}.config.step.user.title"
+                original = await async_get_translations(hass, "fr", "config", (DOMAIN,))
+                self.assertEqual(original[config_title], "Connect to ROTEL")
+                saved_data = dict(entry.data)
+                saved_options = dict(entry.options)
                 repository.data.last_version = preview
                 with (
                     patch.object(
@@ -303,10 +332,28 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     preview,
                 )
                 self.assertTrue(repository.pending_restart)
+                for path in (installed / "translations").glob("*.json"):
+                    locale = json.loads(path.read_text(encoding="utf-8"))
+                    config_strings = await async_get_translations(
+                        hass, path.stem, "config", (DOMAIN,)
+                    )
+                    options_strings = await async_get_translations(
+                        hass, path.stem, "options", (DOMAIN,)
+                    )
+                    self.assertEqual(
+                        config_strings[config_title],
+                        locale["config"]["step"]["user"]["title"],
+                    )
+                    self.assertEqual(
+                        options_strings[f"component.{DOMAIN}.options.step.init.title"],
+                        locale["options"]["step"]["init"]["title"],
+                    )
                 self.assertEqual(view.get(request).body, previous_module)
                 self.assertNotEqual(
                     (installed / "frontend" / "panel.js").read_bytes(), previous_module
                 )
+                self.assertEqual(entry.data, saved_data)
+                self.assertEqual(entry.options, saved_options)
                 self.assertEqual(entry.options["max_volume"], 2)
                 self.assertFalse(entry.options["show_sidebar"])
 

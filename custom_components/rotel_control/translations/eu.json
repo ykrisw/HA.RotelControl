@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konektatu ROTELera",
+        "data": {
+          "host": "ROTEL gailuaren IP helbidea",
+          "port": "TCP ataka",
+          "max_volume": "Gehieneko bolumena (1–96)",
+          "create_panel": "Sortu automatikoki kontrol-panela",
+          "show_sidebar": "Erakutsi panela Home Assistant-en alboko barran"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Sartu baliozko unicast IP helbide bat.",
+      "invalid_number": "Sartu baimendutako barrutiko zenbaki oso bat.",
+      "already_configured": "ROTELen helbide eta ataka hau jada konfiguratuta dago.",
+      "cannot_connect": "Gailuak ez dio pizte-egoeraren kontsultari erantzun. Egiaztatu IP helbidea, ataka eta sare-konexioa."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTELen ezarpenak",
+        "data": {
+          "host": "ROTEL gailuaren IP helbidea",
+          "port": "TCP ataka",
+          "max_volume": "Gehieneko bolumena (1–96)",
+          "create_panel": "Sortu automatikoki kontrol-panela",
+          "show_sidebar": "Erakutsi panela Home Assistant-en alboko barran"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Sartu baliozko unicast IP helbide bat.",
+      "invalid_number": "Sartu baimendutako barrutiko zenbaki oso bat.",
+      "already_configured": "ROTELen helbide eta ataka hau jada konfiguratuta dago.",
+      "cannot_connect": "Gailuak ez dio pizte-egoeraren kontsultari erantzun. Egiaztatu IP helbidea, ataka eta sare-konexioa."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Ezin izan da ROTEL komandoa berretsi."
+    },
+    "invalid_source": {
+      "message": "Hautatu erabilgarri dauden ROTEL iturrietako bat."
+    },
+    "volume_limit": {
+      "message": "Hautatu 0 eta {maximum} arteko bolumena ROTEL unitatetan."
+    }
+  }
+}

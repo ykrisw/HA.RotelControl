@@ -3,6 +3,8 @@
  * Supply HA_TEST_URL and HA_TEST_AUTH_STATE (a Playwright storage-state file).
  */
 const assert = require("node:assert/strict");
+const { readFileSync, readdirSync } = require("node:fs");
+const { join } = require("node:path");
 const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const expectedSources = [
@@ -34,6 +36,100 @@ async function expectText(locator, text) {
 async function activate(locator, touch) {
   if (touch) await locator.tap();
   else await locator.click();
+}
+
+const component = join(__dirname, "../custom_components/rotel_control");
+const languages = readdirSync(join(component, "translations"))
+  .filter(name => name.endsWith(".json")).map(name => name.slice(0, -5));
+const panelSource = readFileSync(join(component, "frontend/panel.js"), "utf8");
+const panelLabels = JSON.parse(panelSource.split(";\nconst analogInputs", 1)[0].slice("const labels = ".length));
+const displayVolume = level => level === 0 ? "MIN" : level === 96 ? "MAX" : String(level);
+
+async function checkLocales(panel) {
+  const issues = await panel.evaluate((element, { languages, labelsByLanguage, sources }) => {
+    let host = element.getRootNode().host;
+    while (host && host.localName !== "home-assistant") host = host.getRootNode().host;
+    const hass = host.hass;
+    const entityId = Object.values(hass.panels).find(item => item.config?.entity_id &&
+      item.url_path?.startsWith("rotel-control-")).config.entity_id;
+    const state = hass.states[entityId];
+    const root = element.shadowRoot;
+    const at = id => root.getElementById(id);
+    const issues = [];
+    const rtl = new Set(["ar", "fa", "he", "ur"]);
+    const cards = Array.from(root.querySelectorAll("ha-card"));
+    const sizes = () => cards.map(card => {
+      const { width, height } = card.getBoundingClientRect();
+      return [width, height];
+    });
+    const originalSizes = JSON.stringify(sizes());
+    const relayout = (language, attributes, currentState = "on") => {
+      element.hass = {
+        ...hass, language,
+        states: { ...hass.states, [entityId]: {
+          ...state, state: currentState, attributes: { ...state.attributes, ...attributes },
+        } },
+      };
+    };
+    const check = (truth, id, language) => {
+      if (!truth) issues.push(`${language}: ${id}`);
+    };
+    const within = (element, container) => {
+      const inside = element.getBoundingClientRect();
+      const outside = container.getBoundingClientRect();
+      return inside.left >= outside.left - 1 && inside.right <= outside.right + 1
+        && inside.top >= outside.top - 1 && inside.bottom <= outside.bottom + 1;
+    };
+    for (const language of languages) {
+      element.dir = rtl.has(language) ? "rtl" : "ltr";
+      const labels = labelsByLanguage[language.toLowerCase()];
+      relayout(language, { volume_level: 0, source: "OPT 2", frequency: null, source_list: sources });
+
+      for (const [id, key] of Object.entries({ "source-label": "source", "volume-label": "volume", "audio-label": "audio", signal: "noSignal" })) {
+        check(at(id).textContent === labels[key], id, language);
+      }
+      for (const id of ["power", "mute", "down", "up"]) {
+        check(at(id).getAttribute("aria-label") === labels[id], id, language);
+      }
+      check(at("level").textContent === "MIN", "MIN", language);
+      check(JSON.stringify(sizes()) === originalSizes, "card sizes", language);
+      check(within(at("source-label"), at("source-card")), "source fits", language);
+      check(within(at("volume-label"), at("volume-card")), "volume fits", language);
+      check(within(at("audio-label"), at("audio-card")), "digital heading fits", language);
+      check(within(at("signal"), at("audio-card")), "no signal fits", language);
+      check(at("signal").scrollWidth <= at("signal").clientWidth + 1,
+        "no signal text fits", language);
+      check(at("audio-label").getBoundingClientRect().bottom <= at("signal").getBoundingClientRect().top,
+        "sound heading avoids signal", language);
+      const muteBox = at("mute").getBoundingClientRect();
+      const volumeBox = at("volume-label").getBoundingClientRect();
+      check(muteBox.right <= volumeBox.left || volumeBox.right <= muteBox.left,
+        "volume heading avoids mute", language);
+      check(JSON.stringify(Array.from(at("source").options, option => option.value))
+        === JSON.stringify(sources), "unchanged native sources", language);
+
+      relayout(language, { volume_level: 0.96, source: "CD" });
+      check(at("level").textContent === "MAX", "MAX", language);
+      check(at("audio-label").parentElement.hidden && at("signal").textContent === labels.analog,
+        "analog", language);
+      relayout(language, { volume_level: 0.95, source: "COAX 1", frequency: "96K" });
+      check(at("level").textContent === "95", "95", language);
+      check(at("signal").textContent === "96 kHz", "sample rate", language);
+      relayout(language, { volume_level: 0.25 }, "unavailable");
+      check(at("status").textContent === labels.unavailable, "unavailable", language);
+      check(at("level").textContent === "—", "unavailable volume", language);
+    }
+    for (const language of ["de-AT", "pt-BR", "ZH-hANT", "invalid-locale", "constructor-TEST"]) {
+      relayout(language, { volume_level: 0.01 });
+      const key = { "de-AT": "de", "pt-BR": "pt-br", "ZH-hANT": "zh-hant" }[language] || "en";
+      check(at("source-label").textContent === labelsByLanguage[key].source, "locale resolution", language);
+      check(at("level").textContent === "1", "1", language);
+    }
+    element.removeAttribute("dir");
+    element.hass = hass;
+    return issues;
+  }, { languages, labelsByLanguage: panelLabels, sources: expectedSources });
+  assert.deepEqual(issues, []);
 }
 
 async function exercise(browser, address, viewport, touch) {
@@ -85,12 +181,13 @@ async function exercise(browser, address, viewport, touch) {
     await title.waitFor();
     assert.equal(await page.getByRole("dialog").count(), 0);
 
-    const initialVolume = Number(await level.textContent());
+    const shownVolume = await level.textContent();
+    const initialVolume = shownVolume === "MIN" ? 0 : Number(shownVolume);
     assert.ok(initialVolume < 8, "Start this test with simulator volume below its test cap of 8");
     await activate(plus, touch);
     await expectText(level, initialVolume + 1);
     await activate(minus, touch);
-    await expectText(level, initialVolume);
+    await expectText(level, displayVolume(initialVolume));
 
     if (!touch) {
       const button = await plus.boundingBox();
@@ -112,7 +209,7 @@ async function exercise(browser, address, viewport, touch) {
       assert.ok(heldVolume >= initialVolume + 2 && heldVolume <= 8);
       for (let volume = heldVolume; volume > initialVolume; volume--) {
         await minus.click();
-        await expectText(level, volume - 1);
+        await expectText(level, displayVolume(volume - 1));
       }
     }
 
@@ -129,13 +226,15 @@ async function exercise(browser, address, viewport, touch) {
     await panel.locator('#power[data-power="on"]').waitFor();
     await expectText(signal, "96 kHz");
 
-    await panel.evaluate(element => {
-      let host = element.getRootNode().host;
-      while (host && host.localName !== "home-assistant") host = host.getRootNode().host;
-      element.hass = { ...host.hass, language: "pl" };
-    });
-    assert.equal(await panel.locator("#source-label").textContent(), "Źródło");
-    assert.equal(await panel.locator("#volume-label").textContent(), "Głośność");
+    // Use the same HA event as the Profile language picker in the test instance.
+    const setLanguage = language => page.locator("home-assistant").evaluate((app, value) => {
+      app.dispatchEvent(new CustomEvent("hass-language-select", { detail: value }));
+    }, language);
+    await setLanguage("de");
+    await expectText(panel.locator("#source-label"), "Quelle");
+    await setLanguage("en");
+    await expectText(panel.locator("#source-label"), "Source");
+    await checkLocales(panel);
   } finally {
     await context.close();
   }

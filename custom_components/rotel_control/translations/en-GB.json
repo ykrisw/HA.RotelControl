@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to ROTEL",
+        "data": {
+          "host": "ROTEL device IP address",
+          "port": "TCP port",
+          "max_volume": "Maximum volume (1–96)",
+          "create_panel": "Automatically create the control panel",
+          "show_sidebar": "Show the panel in the Home Assistant sidebar"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enter a valid unicast IP address.",
+      "invalid_number": "Enter a whole number in the allowed range.",
+      "already_configured": "This ROTEL endpoint is already configured.",
+      "cannot_connect": "The device did not answer a ROTEL power query. Check the IP address, port, and network connection."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL settings",
+        "data": {
+          "host": "ROTEL device IP address",
+          "port": "TCP port",
+          "max_volume": "Maximum volume (1–96)",
+          "create_panel": "Automatically create the control panel",
+          "show_sidebar": "Show the panel in the Home Assistant sidebar"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enter a valid unicast IP address.",
+      "invalid_number": "Enter a whole number in the allowed range.",
+      "already_configured": "This ROTEL endpoint is already configured.",
+      "cannot_connect": "The device did not answer a ROTEL power query. Check the IP address, port, and network connection."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "The ROTEL device did not confirm the command."
+    },
+    "invalid_source": {
+      "message": "Select one of the available ROTEL sources."
+    },
+    "volume_limit": {
+      "message": "Choose a volume from 0 to {maximum} ROTEL units."
+    }
+  }
+}

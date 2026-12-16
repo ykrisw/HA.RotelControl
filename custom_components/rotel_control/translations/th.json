@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "เชื่อมต่อกับ ROTEL",
+        "data": {
+          "host": "ที่อยู่ IP ของอุปกรณ์ ROTEL",
+          "port": "พอร์ต TCP",
+          "max_volume": "ระดับเสียงสูงสุด (1–96)",
+          "create_panel": "สร้างแผงควบคุมอัตโนมัติ",
+          "show_sidebar": "แสดงแผงควบคุมในแถบด้านข้างของ Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "ป้อนที่อยู่ IP แบบยูนิแคสต์ที่ถูกต้อง",
+      "invalid_number": "ป้อนจำนวนเต็มภายในช่วงที่อนุญาต",
+      "already_configured": "กำหนดค่าที่อยู่และพอร์ตของ ROTEL นี้แล้ว",
+      "cannot_connect": "อุปกรณ์ไม่ตอบคำขอสอบถามสถานะการเปิดเครื่อง ตรวจสอบที่อยู่ IP พอร์ต และการเชื่อมต่อเครือข่าย"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "การตั้งค่า ROTEL",
+        "data": {
+          "host": "ที่อยู่ IP ของอุปกรณ์ ROTEL",
+          "port": "พอร์ต TCP",
+          "max_volume": "ระดับเสียงสูงสุด (1–96)",
+          "create_panel": "สร้างแผงควบคุมอัตโนมัติ",
+          "show_sidebar": "แสดงแผงควบคุมในแถบด้านข้างของ Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "ป้อนที่อยู่ IP แบบยูนิแคสต์ที่ถูกต้อง",
+      "invalid_number": "ป้อนจำนวนเต็มภายในช่วงที่อนุญาต",
+      "already_configured": "กำหนดค่าที่อยู่และพอร์ตของ ROTEL นี้แล้ว",
+      "cannot_connect": "อุปกรณ์ไม่ตอบคำขอสอบถามสถานะการเปิดเครื่อง ตรวจสอบที่อยู่ IP พอร์ต และการเชื่อมต่อเครือข่าย"
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "ไม่สามารถยืนยันคำสั่ง ROTEL ได้"
+    },
+    "invalid_source": {
+      "message": "เลือกแหล่งสัญญาณ ROTEL ที่พร้อมใช้งาน"
+    },
+    "volume_limit": {
+      "message": "เลือกระดับเสียงตั้งแต่ 0 ถึง {maximum} หน่วย ROTEL"
+    }
+  }
+}

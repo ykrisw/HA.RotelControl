@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sambung ke ROTEL",
+        "data": {
+          "host": "Alamat IP peranti ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Kelantangan maksimum (1–96)",
+          "create_panel": "Cipta panel kawalan secara automatik",
+          "show_sidebar": "Papar panel dalam bar sisi Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Masukkan alamat IP unisiar yang sah.",
+      "invalid_number": "Masukkan nombor bulat dalam julat yang dibenarkan.",
+      "already_configured": "Alamat dan port ROTEL ini sudah dikonfigurasi.",
+      "cannot_connect": "Peranti tidak menjawab pertanyaan status kuasa ROTEL. Semak alamat IP, port dan sambungan rangkaian."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tetapan ROTEL",
+        "data": {
+          "host": "Alamat IP peranti ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Kelantangan maksimum (1–96)",
+          "create_panel": "Cipta panel kawalan secara automatik",
+          "show_sidebar": "Papar panel dalam bar sisi Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Masukkan alamat IP unisiar yang sah.",
+      "invalid_number": "Masukkan nombor bulat dalam julat yang dibenarkan.",
+      "already_configured": "Alamat dan port ROTEL ini sudah dikonfigurasi.",
+      "cannot_connect": "Peranti tidak menjawab pertanyaan status kuasa ROTEL. Semak alamat IP, port dan sambungan rangkaian."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Arahan ROTEL tidak dapat disahkan."
+    },
+    "invalid_source": {
+      "message": "Pilih salah satu sumber ROTEL yang tersedia."
+    },
+    "volume_limit": {
+      "message": "Pilih kelantangan daripada 0 hingga {maximum} dalam unit ROTEL."
+    }
+  }
+}

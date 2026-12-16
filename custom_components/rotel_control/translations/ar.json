@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "الاتصال بجهاز ROTEL",
+        "data": {
+          "host": "عنوان IP لجهاز ROTEL",
+          "port": "منفذ TCP",
+          "max_volume": "الحد الأقصى لمستوى الصوت (1–96)",
+          "create_panel": "إنشاء لوحة التحكم تلقائيًا",
+          "show_sidebar": "إظهار اللوحة في الشريط الجانبي لـ Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "أدخل عنوان IP أحادي الإرسال صالحًا.",
+      "invalid_number": "أدخل عددًا صحيحًا ضمن النطاق المسموح به.",
+      "already_configured": "عنوان ROTEL ومنفذه مضبوطان بالفعل.",
+      "cannot_connect": "لم يستجب الجهاز لاستعلام حالة تشغيل ROTEL. تحقّق من عنوان IP والمنفذ واتصال الشبكة."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "إعدادات ROTEL",
+        "data": {
+          "host": "عنوان IP لجهاز ROTEL",
+          "port": "منفذ TCP",
+          "max_volume": "الحد الأقصى لمستوى الصوت (1–96)",
+          "create_panel": "إنشاء لوحة التحكم تلقائيًا",
+          "show_sidebar": "إظهار اللوحة في الشريط الجانبي لـ Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "أدخل عنوان IP أحادي الإرسال صالحًا.",
+      "invalid_number": "أدخل عددًا صحيحًا ضمن النطاق المسموح به.",
+      "already_configured": "عنوان ROTEL ومنفذه مضبوطان بالفعل.",
+      "cannot_connect": "لم يستجب الجهاز لاستعلام حالة تشغيل ROTEL. تحقّق من عنوان IP والمنفذ واتصال الشبكة."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "تعذّر تأكيد أمر ROTEL."
+    },
+    "invalid_source": {
+      "message": "اختر أحد مصادر ROTEL المتاحة."
+    },
+    "volume_limit": {
+      "message": "اختر مستوى صوت من 0 إلى {maximum} بوحدات ROTEL."
+    }
+  }
+}

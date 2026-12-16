@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "連線至 ROTEL",
+        "data": {
+          "host": "ROTEL 裝置的 IP 位址",
+          "port": "TCP 連接埠",
+          "max_volume": "最大音量 (1–96)",
+          "create_panel": "自動建立控制面板",
+          "show_sidebar": "在 Home Assistant 側邊欄顯示面板"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "請輸入有效的單播 IP 位址。",
+      "invalid_number": "請輸入允許範圍內的整數。",
+      "already_configured": "此 ROTEL 位址與連接埠已設定。",
+      "cannot_connect": "裝置未回應電源狀態查詢。請檢查 IP 位址、連接埠與網路連線。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL 設定",
+        "data": {
+          "host": "ROTEL 裝置的 IP 位址",
+          "port": "TCP 連接埠",
+          "max_volume": "最大音量 (1–96)",
+          "create_panel": "自動建立控制面板",
+          "show_sidebar": "在 Home Assistant 側邊欄顯示面板"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "請輸入有效的單播 IP 位址。",
+      "invalid_number": "請輸入允許範圍內的整數。",
+      "already_configured": "此 ROTEL 位址與連接埠已設定。",
+      "cannot_connect": "裝置未回應電源狀態查詢。請檢查 IP 位址、連接埠與網路連線。"
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "無法確認 ROTEL 指令。"
+    },
+    "invalid_source": {
+      "message": "請選擇一個可用的 ROTEL 輸入來源。"
+    },
+    "volume_limit": {
+      "message": "請選擇 0 至 {maximum} 的音量（ROTEL 單位）。"
+    }
+  }
+}

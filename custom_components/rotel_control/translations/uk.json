@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Під’єднання до ROTEL",
+        "data": {
+          "host": "IP-адреса пристрою ROTEL",
+          "port": "Порт TCP",
+          "max_volume": "Максимальна гучність (1–96)",
+          "create_panel": "Автоматично створити панель керування",
+          "show_sidebar": "Показувати панель на бічній панелі Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Введіть дійсну одноадресну IP-адресу (unicast).",
+      "invalid_number": "Введіть ціле число в дозволеному діапазоні.",
+      "already_configured": "Цю адресу й порт ROTEL уже налаштовано.",
+      "cannot_connect": "Пристрій не відповів на запит про стан живлення. Перевірте IP-адресу, порт і підключення до мережі."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Налаштування ROTEL",
+        "data": {
+          "host": "IP-адреса пристрою ROTEL",
+          "port": "Порт TCP",
+          "max_volume": "Максимальна гучність (1–96)",
+          "create_panel": "Автоматично створити панель керування",
+          "show_sidebar": "Показувати панель на бічній панелі Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Введіть дійсну одноадресну IP-адресу (unicast).",
+      "invalid_number": "Введіть ціле число в дозволеному діапазоні.",
+      "already_configured": "Цю адресу й порт ROTEL уже налаштовано.",
+      "cannot_connect": "Пристрій не відповів на запит про стан живлення. Перевірте IP-адресу, порт і підключення до мережі."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Не вдалося підтвердити команду ROTEL."
+    },
+    "invalid_source": {
+      "message": "Виберіть одне з доступних джерел ROTEL."
+    },
+    "volume_limit": {
+      "message": "Виберіть гучність від 0 до {maximum} в одиницях ROTEL."
+    }
+  }
+}

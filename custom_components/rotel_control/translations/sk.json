@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pripojenie k ROTEL",
+        "data": {
+          "host": "IP adresa zariadenia ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Maximálna hlasitosť (1–96)",
+          "create_panel": "Automaticky vytvoriť ovládací panel",
+          "show_sidebar": "Zobraziť panel v bočnom paneli Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Zadajte platnú unicast IP adresu.",
+      "invalid_number": "Zadajte celé číslo v povolenom rozsahu.",
+      "already_configured": "Táto adresa a port ROTEL sú už nastavené.",
+      "cannot_connect": "Zariadenie neodpovedalo na požiadavku o stav napájania. Skontrolujte IP adresu, port a sieťové pripojenie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavenia ROTEL",
+        "data": {
+          "host": "IP adresa zariadenia ROTEL",
+          "port": "Port TCP",
+          "max_volume": "Maximálna hlasitosť (1–96)",
+          "create_panel": "Automaticky vytvoriť ovládací panel",
+          "show_sidebar": "Zobraziť panel v bočnom paneli Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Zadajte platnú unicast IP adresu.",
+      "invalid_number": "Zadajte celé číslo v povolenom rozsahu.",
+      "already_configured": "Táto adresa a port ROTEL sú už nastavené.",
+      "cannot_connect": "Zariadenie neodpovedalo na požiadavku o stav napájania. Skontrolujte IP adresu, port a sieťové pripojenie."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Príkaz pre ROTEL sa nepodarilo potvrdiť."
+    },
+    "invalid_source": {
+      "message": "Vyberte jeden z dostupných zdrojov ROTEL."
+    },
+    "volume_limit": {
+      "message": "Vyberte hlasitosť od 0 do {maximum} v jednotkách ROTEL."
+    }
+  }
+}

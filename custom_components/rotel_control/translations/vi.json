@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kết nối với ROTEL",
+        "data": {
+          "host": "Địa chỉ IP của thiết bị ROTEL",
+          "port": "Cổng TCP",
+          "max_volume": "Âm lượng tối đa (1–96)",
+          "create_panel": "Tự động tạo bảng điều khiển",
+          "show_sidebar": "Hiển thị bảng điều khiển trong thanh bên của Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Nhập địa chỉ IP unicast hợp lệ.",
+      "invalid_number": "Nhập số nguyên trong phạm vi cho phép.",
+      "already_configured": "Địa chỉ và cổng ROTEL này đã được cấu hình.",
+      "cannot_connect": "Thiết bị không phản hồi truy vấn trạng thái nguồn. Kiểm tra địa chỉ IP, cổng và kết nối mạng."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cài đặt ROTEL",
+        "data": {
+          "host": "Địa chỉ IP của thiết bị ROTEL",
+          "port": "Cổng TCP",
+          "max_volume": "Âm lượng tối đa (1–96)",
+          "create_panel": "Tự động tạo bảng điều khiển",
+          "show_sidebar": "Hiển thị bảng điều khiển trong thanh bên của Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Nhập địa chỉ IP unicast hợp lệ.",
+      "invalid_number": "Nhập số nguyên trong phạm vi cho phép.",
+      "already_configured": "Địa chỉ và cổng ROTEL này đã được cấu hình.",
+      "cannot_connect": "Thiết bị không phản hồi truy vấn trạng thái nguồn. Kiểm tra địa chỉ IP, cổng và kết nối mạng."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Không xác nhận được lệnh ROTEL."
+    },
+    "invalid_source": {
+      "message": "Chọn một trong các nguồn ROTEL khả dụng."
+    },
+    "volume_limit": {
+      "message": "Chọn âm lượng từ 0 đến {maximum} theo đơn vị ROTEL."
+    }
+  }
+}

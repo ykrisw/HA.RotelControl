@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Prisijungti prie ROTEL",
+        "data": {
+          "host": "ROTEL įrenginio IP adresas",
+          "port": "TCP prievadas",
+          "max_volume": "Didžiausias garsumas (1–96)",
+          "create_panel": "Automatiškai sukurti valdymo skydelį",
+          "show_sidebar": "Rodyti skydelį Home Assistant šoninėje juostoje"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Įveskite galiojantį vienadresio perdavimo IP adresą.",
+      "invalid_number": "Įveskite leistino intervalo sveikąjį skaičių.",
+      "already_configured": "Šis ROTEL adresas ir prievadas jau sukonfigūruoti.",
+      "cannot_connect": "Įrenginys neatsakė į maitinimo būsenos užklausą. Patikrinkite IP adresą, prievadą ir tinklo ryšį."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL nustatymai",
+        "data": {
+          "host": "ROTEL įrenginio IP adresas",
+          "port": "TCP prievadas",
+          "max_volume": "Didžiausias garsumas (1–96)",
+          "create_panel": "Automatiškai sukurti valdymo skydelį",
+          "show_sidebar": "Rodyti skydelį Home Assistant šoninėje juostoje"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Įveskite galiojantį vienadresio perdavimo IP adresą.",
+      "invalid_number": "Įveskite leistino intervalo sveikąjį skaičių.",
+      "already_configured": "Šis ROTEL adresas ir prievadas jau sukonfigūruoti.",
+      "cannot_connect": "Įrenginys neatsakė į maitinimo būsenos užklausą. Patikrinkite IP adresą, prievadą ir tinklo ryšį."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Nepavyko patvirtinti ROTEL komandos."
+    },
+    "invalid_source": {
+      "message": "Pasirinkite vieną iš galimų ROTEL šaltinių."
+    },
+    "volume_limit": {
+      "message": "Pasirinkite garsumą nuo 0 iki {maximum} ROTEL vienetų."
+    }
+  }
+}

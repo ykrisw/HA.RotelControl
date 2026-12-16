@@ -1,0 +1,54 @@
+{
+  "title": "HA.RotelControl",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit ROTEL verbinden",
+        "data": {
+          "host": "IP-Adresse des ROTEL-Geräts",
+          "port": "TCP-Port",
+          "max_volume": "Maximale Lautstärke (1–96)",
+          "create_panel": "Bedienfeld automatisch erstellen",
+          "show_sidebar": "Bedienfeld in der Seitenleiste von Home Assistant anzeigen"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gib eine gültige Unicast-IP-Adresse ein.",
+      "invalid_number": "Gib eine ganze Zahl im zulässigen Bereich ein.",
+      "already_configured": "Diese ROTEL-Adresse und dieser Port sind bereits eingerichtet.",
+      "cannot_connect": "Das Gerät hat nicht auf die Abfrage des Betriebszustands geantwortet. Prüfe die IP-Adresse, den Port und die Netzwerkverbindung."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROTEL-Einstellungen",
+        "data": {
+          "host": "IP-Adresse des ROTEL-Geräts",
+          "port": "TCP-Port",
+          "max_volume": "Maximale Lautstärke (1–96)",
+          "create_panel": "Bedienfeld automatisch erstellen",
+          "show_sidebar": "Bedienfeld in der Seitenleiste von Home Assistant anzeigen"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gib eine gültige Unicast-IP-Adresse ein.",
+      "invalid_number": "Gib eine ganze Zahl im zulässigen Bereich ein.",
+      "already_configured": "Diese ROTEL-Adresse und dieser Port sind bereits eingerichtet.",
+      "cannot_connect": "Das Gerät hat nicht auf die Abfrage des Betriebszustands geantwortet. Prüfe die IP-Adresse, den Port und die Netzwerkverbindung."
+    }
+  },
+  "exceptions": {
+    "command_unconfirmed": {
+      "message": "Der ROTEL-Befehl konnte nicht bestätigt werden."
+    },
+    "invalid_source": {
+      "message": "Wähle eine der verfügbaren ROTEL-Quellen."
+    },
+    "volume_limit": {
+      "message": "Wähle eine Lautstärke von 0 bis {maximum} in ROTEL-Einheiten."
+    }
+  }
+}
