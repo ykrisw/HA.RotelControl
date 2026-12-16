@@ -43,7 +43,7 @@ Aktualizuj przez Marketplace. Wpis konfiguracji, ustawienia panelu i
 identyfikator encji są przechowywane przez Home Assistant. Usunięcie
 integracji zacznij od usunięcia jej wpisów w **Urządzenia oraz usługi**.
 Następnie odinstaluj pakiet w Marketplace. Home Assistant może poprosić
-o restart Core.
+o restart Core. Po aktualizacji i restarcie odśwież kartę przeglądarki z panelem.
 
 Jeżeli ROTEL przestanie odpowiadać, encja przejdzie w stan niedostępności.
 Integracja automatycznie wznowi komunikację i odczyta bieżący stan urządzenia.
@@ -84,7 +84,8 @@ control command at a time and verifies device state before adjusting volume.
 Upgrade through Marketplace. Home Assistant keeps your config entry, panel
 preferences and entity ID. To uninstall, remove the integration entries in
 **Devices & services**, then uninstall the package in Marketplace. Home
-Assistant may prompt for a Core restart.
+Assistant may prompt for a Core restart. Reload the browser tab with the panel
+after the update and restart.
 
 If the device stops responding, the entity becomes unavailable. The
 integration reconnects and reads the current device state automatically.
