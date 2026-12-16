@@ -54,7 +54,7 @@ zastąpić katalog. Wpis `rotel_control` i jego kopię zapasową zachowaj.
    wyłącznie blok z `platform: rotel`, zachowując resztę sekcji `media_player`.
    Sprawdź konfigurację HA. Zachowaj pliki i wpis starej integracji.
 2. Po skopiowaniu pakietu i wyłączeniu starego rozwiązania uruchom ponownie
-   Core. Potwierdź, że stary pilot i stara encja nie sterują urządzeniem.
+   Core i odśwież kartę Home Assistant w przeglądarce. Potwierdź, że stary pilot i stara encja nie sterują urządzeniem.
    Odpytanie ROTEL-a następuje już przy zatwierdzaniu kreatora, dlatego
    uruchamianie obu integracji na tym samym porcie nie należy do procedury.
 3. Dodaj **HA.RotelControl** przez **Urządzenia oraz usługi → Dodaj integrację**.
