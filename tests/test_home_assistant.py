@@ -5,9 +5,11 @@ import unittest
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 from zipfile import ZipFile
 
+from aiohttp import web
 from homeassistant import loader
 from homeassistant.bootstrap import async_from_config_dict
 from homeassistant.components import frontend
@@ -16,15 +18,24 @@ from homeassistant.components.marketplace.coordinator import (
     MarketplaceUpdateCoordinator,
 )
 from homeassistant.components.marketplace.enums import RepositoryCategory
-from homeassistant.components.marketplace.repositories.base import RepositoryManifest
+from homeassistant.components.marketplace.exceptions import MarketplaceError
+from homeassistant.components.marketplace.repositories.base import (
+    RepositoryArchive,
+    RepositoryManifest,
+)
 from homeassistant.components.marketplace.repositories.integration import (
     IntegrationRepository,
 )
-from homeassistant.config_entries import ConfigEntry, ConfigEntryState
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigEntryDisabler,
+    ConfigEntryState,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.http import KEY_HASS
 from homeassistant.setup import async_setup_component
 from probatio import UNDEFINED
 from rotel_simulator import RotelSimulator, wait_for
@@ -36,7 +47,7 @@ METADATA = json.loads((ROOT / "hacs.json").read_text())
 MANIFEST = json.loads((COMPONENT_DIR / "manifest.json").read_text())
 
 
-def package(version):
+def package(version, *, domain=DOMAIN):
     """Build the same repository tree the Marketplace extracts from GitHub."""
     output = BytesIO()
     with ZipFile(output, "w") as archive:
@@ -47,7 +58,14 @@ def package(version):
                 continue
             target = str(root / file.relative_to(ROOT))
             if file.name == "manifest.json":
-                archive.writestr(target, json.dumps(MANIFEST | {"version": version}))
+                archive.writestr(
+                    target,
+                    json.dumps(MANIFEST | {"version": version, "domain": domain}),
+                )
+            elif file.name == "panel.js":
+                archive.writestr(
+                    target, file.read_bytes() + f"\n// fixture for {version}\n".encode()
+                )
             else:
                 archive.write(file, target)
     return output.getvalue()
@@ -80,6 +98,10 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
 
             installed = directory / "custom_components" / DOMAIN
             self.assertFalse(installed.exists())
+            legacy = installed.with_name("rotel")
+            legacy.mkdir()
+            legacy_marker = legacy / "fixture.txt"
+            legacy_marker.write_text("legacy integration fixture")
             config_entry = ConfigEntry(
                 domain="marketplace",
                 title="Marketplace",
@@ -168,9 +190,18 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertEqual(unreachable["errors"], {"base": "cannot_connect"})
                 simulator.ignored_queries.clear()
-                result = await hass.config_entries.flow.async_configure(
-                    flow["flow_id"], settings
+                with patch.object(
+                    hass.http, "register_view", wraps=hass.http.register_view
+                ) as register_view:
+                    result = await hass.config_entries.flow.async_configure(
+                        flow["flow_id"], settings
+                    )
+                view = next(
+                    call.args[0]
+                    for call in register_view.call_args_list
+                    if getattr(call.args[0], "name", None) == "api:rotel_control:panel"
                 )
+                request = SimpleNamespace(app={KEY_HASS: hass})
                 self.assertEqual(result["type"], FlowResultType.CREATE_ENTRY)
                 entry = result["result"]
                 await wait_for(lambda: entry.state is ConfigEntryState.LOADED)
@@ -188,6 +219,15 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 panel_path = f"rotel-control-{entry.entry_id.lower()}"
                 panels = hass.data[frontend.DATA_PANELS]
                 self.assertEqual(panels[panel_path].config["entity_id"], entity)
+                previous_module = view.get(request).body
+
+                duplicate = await hass.config_entries.flow.async_init(
+                    DOMAIN, context={"source": "user"}
+                )
+                duplicate = await hass.config_entries.flow.async_configure(
+                    duplicate["flow_id"], settings | {"host": "::ffff:127.0.0.1"}
+                )
+                self.assertEqual(duplicate["errors"], {"base": "already_configured"})
 
                 renamed = "media_player.rotel_renamed"
                 registry.async_update_entity(entity, new_entity_id=renamed)
@@ -229,19 +269,72 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertEqual(panels[panel_path].config["entity_id"], renamed)
 
+                # Exercise the custom repository path as well as the catalog.
+                # common_update is the GitHub transport/release discovery step.
+                async def fake_common_update(*args, **kwargs):
+                    repository.tree = RepositoryArchive(
+                        archives[repository.data.last_version]
+                    ).tree
+                    repository.repository_manifest = RepositoryManifest.from_dict(
+                        METADATA
+                    )
+                    return True
+
                 repository.data.last_version = preview
-                await repository.async_install_repository(ref=preview)
+                with (
+                    patch.object(
+                        marketplace.repositories, "is_default", return_value=False
+                    ),
+                    patch.object(
+                        repository, "common_update", side_effect=fake_common_update
+                    ),
+                    patch.object(
+                        repository,
+                        "async_get_integration_manifest",
+                        return_value=MANIFEST,
+                    ),
+                ):
+                    await repository.async_install_repository(ref=preview)
+                    archives[preview] = package(preview, domain="rotel")
+                    with self.assertRaises(MarketplaceError):
+                        await repository.async_install_repository(ref=preview)
                 self.assertEqual(
                     json.loads((installed / "manifest.json").read_text())["version"],
                     preview,
+                )
+                self.assertTrue(repository.pending_restart)
+                self.assertEqual(view.get(request).body, previous_module)
+                self.assertNotEqual(
+                    (installed / "frontend" / "panel.js").read_bytes(), previous_module
                 )
                 self.assertEqual(entry.options["max_volume"], 2)
                 self.assertFalse(entry.options["show_sidebar"])
 
                 await self._set_options(hass, entry, settings | {"create_panel": False})
                 await wait_for(lambda: panel_path not in panels)
+                with self.assertRaises(web.HTTPNotFound):
+                    view.get(request)
                 await self._set_options(hass, entry, settings)
                 await wait_for(lambda: panel_path in panels)
+                self.assertEqual(view.get(request).body, previous_module)
+
+                self.assertTrue(
+                    await hass.config_entries.async_set_disabled_by(
+                        entry.entry_id, ConfigEntryDisabler.USER
+                    )
+                )
+                await wait_for(lambda: not simulator.connections)
+                self.assertNotIn(panel_path, panels)
+                self.assertIs(panels["fixture-panel"], untouched)
+                self.assertTrue(
+                    await hass.config_entries.async_set_disabled_by(
+                        entry.entry_id, None
+                    )
+                )
+                await wait_for(
+                    lambda: panel_path in panels and bool(simulator.connections)
+                )
+                self.assertEqual(panels[panel_path].config["entity_id"], renamed)
 
                 self.assertFalse(
                     (await hass.config_entries.async_remove(entry.entry_id))[
@@ -252,6 +345,11 @@ class HomeAssistantLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn(panel_path, panels)
                 await repository.uninstall()
                 self.assertFalse(installed.exists())
+                self.assertEqual(
+                    legacy_marker.read_text(), "legacy integration fixture"
+                )
+                with self.assertRaises(web.HTTPNotFound):
+                    view.get(request)
                 self.assertIs(panels["fixture-panel"], untouched)
                 self.assertFalse(hass.config_entries.async_entries(DOMAIN))
         finally:

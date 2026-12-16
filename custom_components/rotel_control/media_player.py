@@ -4,7 +4,6 @@ Modified from k4Mr3/Rotel-RA-1572 (Apache-2.0). See UPSTREAM.md.
 """
 
 import asyncio
-from contextlib import suppress
 
 from homeassistant.components.media_player import (
     MediaPlayerEntity,
@@ -107,11 +106,14 @@ class RotelPlayer(MediaPlayerEntity):
         )
 
     async def _stop(self, _event=None) -> None:
-        task, self._task = self._task, None
-        if task is not None:
+        task = self._task
+        if task is None:
+            return
+        if not task.done() and not task.cancelling():
             task.cancel()
-            with suppress(asyncio.CancelledError):
-                await task
+        await asyncio.gather(task, return_exceptions=True)
+        if self._task is task:
+            self._task = None
 
     async def async_will_remove_from_hass(self) -> None:
         await self._stop()
@@ -155,7 +157,12 @@ class RotelPlayer(MediaPlayerEntity):
                 translation_key="volume_limit",
                 translation_placeholders={"maximum": str(self._maximum)},
             )
-        await self._set_value("volume", level, f"vol_{level:02d}!")
+        try:
+            await self._client.set_volume(level, self._maximum)
+        except CommunicationError:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="command_unconfirmed"
+            ) from None
 
     async def _step_volume(self, step):
         try:

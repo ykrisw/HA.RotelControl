@@ -221,12 +221,14 @@ class RotelControlPanel extends HTMLElement {
   connectedCallback() {
     document.addEventListener("visibilitychange", this.#cancelWhenHidden);
     window.addEventListener("blur", this.#stopRepeat);
+    window.addEventListener("pagehide", this.#stopRepeat);
   }
 
   disconnectedCallback() {
     this.#stopRepeat();
     document.removeEventListener("visibilitychange", this.#cancelWhenHidden);
     window.removeEventListener("blur", this.#stopRepeat);
+    window.removeEventListener("pagehide", this.#stopRepeat);
   }
 
   get #player() {
@@ -234,7 +236,7 @@ class RotelControlPanel extends HTMLElement {
   }
 
   get #available() {
-    return ["on", "off"].includes(this.#player?.state);
+    return this.#hass?.connected !== false && ["on", "off"].includes(this.#player?.state);
   }
 
   get #text() {
@@ -271,12 +273,12 @@ class RotelControlPanel extends HTMLElement {
 
     const volume = attrs.volume_level == null ? null : Math.round(attrs.volume_level * 100);
     level.textContent = available && volume != null ? String(volume) : "—";
-    down.disabled = up.disabled = player?.state !== "on" || volume == null;
+    down.disabled = up.disabled = !available || player?.state !== "on" || volume == null;
     if (up.disabled) this.#stopRepeat();
 
     const analog = player?.state === "on" && analogInputs.has(attrs.source);
     const frequency = /^(\d+(?:\.\d+)?)\s*k(?:hz)?$/i.exec(String(attrs.frequency ?? "").trim());
-    const digital = player?.state === "on" && !analog && frequency;
+    const digital = player?.state === "on" && attrs.source && !analog && frequency;
     this.#ui["audio-label"].hidden = analog;
     signal.toggleAttribute("data-digital", Boolean(digital));
     signal.textContent = analog ? text.analog : digital ? `${frequency[1]} kHz` : text.noSignal;
@@ -312,37 +314,36 @@ class RotelControlPanel extends HTMLElement {
   };
 
   #repeatButton(button, service) {
-    let repeated = false;
-    let canceled = false;
+    let press;
     button.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.button !== 0 || button.disabled) return;
       this.#stopRepeat();
-      repeated = canceled = false;
       button.setPointerCapture(event.pointerId);
-      this.#held = {
-        pointerId: event.pointerId,
-        timer: setTimeout(() => {
-          repeated = true;
-          this.#held.interval = setInterval(() => this.#call(service), holdRepeat);
-        }, holdDelay),
-      };
+      const gesture = { pointerId: event.pointerId, repeated: false, tapped: false };
+      press = this.#held = gesture;
+      gesture.timer = setTimeout(() => {
+        if (this.#held !== gesture) return;
+        gesture.repeated = true;
+        gesture.interval = setInterval(() => this.#call(service), holdRepeat);
+      }, holdDelay);
     });
     button.addEventListener("pointerup", event => {
-      if (this.#held?.pointerId !== event.pointerId) return;
+      if (!press || this.#held !== press || press.pointerId !== event.pointerId) return;
       const bounds = button.getBoundingClientRect();
-      canceled = event.clientX < bounds.left || event.clientX > bounds.right
-        || event.clientY < bounds.top || event.clientY > bounds.bottom;
+      press.tapped = !press.repeated && event.clientX >= bounds.left && event.clientX <= bounds.right
+        && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
       this.#stopRepeat();
     });
     for (const type of ["pointercancel", "lostpointercapture"]) {
       button.addEventListener(type, event => {
-        if (this.#held?.pointerId !== event.pointerId) return;
-        canceled = true;
-        this.#stopRepeat();
+        if (press && this.#held === press && press.pointerId === event.pointerId) {
+          this.#stopRepeat();
+        }
       });
     }
     button.addEventListener("click", event => {
-      if (event.detail === 0 || (!repeated && !canceled)) this.#call(service);
+      if ((event.detail === 0 && !event.pointerType) || press?.tapped) this.#call(service);
+      press = undefined;
     });
     button.addEventListener("contextmenu", event => event.preventDefault());
   }

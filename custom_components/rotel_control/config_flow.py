@@ -1,6 +1,6 @@
 """Home Assistant configuration flows for HA.RotelControl."""
 
-from ipaddress import ip_address
+from ipaddress import IPv6Address, ip_address
 
 import probatio
 from homeassistant import config_entries
@@ -42,10 +42,17 @@ def _schema(values):
     )
 
 
+def _address(value: str):
+    address = ip_address(value.strip())
+    if isinstance(address, IPv6Address) and address.ipv4_mapped is not None:
+        return address.ipv4_mapped
+    return address
+
+
 async def _validate(hass, values, current=None):
     errors = {}
     try:
-        host = ip_address(values[CONF_HOST].strip())
+        host = _address(values[CONF_HOST])
         if host.is_unspecified or host.is_multicast:
             raise ValueError
         values[CONF_HOST] = str(host)
@@ -76,7 +83,7 @@ async def _validate(hass, values, current=None):
     def duplicate():
         return any(
             entry is not current
-            and (settings[CONF_HOST], settings[CONF_PORT]) == endpoint
+            and (str(_address(settings[CONF_HOST])), settings[CONF_PORT]) == endpoint
             for entry in hass.config_entries.async_entries(DOMAIN)
             if (settings := entry.data | entry.options)
         )

@@ -107,7 +107,7 @@ class RotelSimulator:
             self.values[field] = value
         else:
             self.values["source"] = {"cd": "analog_cd", "pcusb": "pc_usb"}.get(key, key)
-            self.values["freq"] = "96K" if key == "coax1" else "44.1k"
+            self.values["freq"] = {"coax1": "96K", "opt2": ""}.get(key, "44.1k")
 
 
 if __name__ == "__main__":

@@ -77,6 +77,9 @@ async function exercise(browser, address, viewport, touch) {
     await select.selectOption("CD");
     await expectText(signal, "ANALOG");
     assert.equal(await title.isVisible(), false);
+    await select.selectOption("OPT 2");
+    await expectText(signal, "NO SIGNAL");
+    await title.waitFor();
     await select.selectOption("COAX 1");
     await expectText(signal, "96 kHz");
     await title.waitFor();
@@ -92,6 +95,12 @@ async function exercise(browser, address, viewport, touch) {
     if (!touch) {
       const button = await plus.boundingBox();
       await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
+      const beforeCancel = calls.length;
+      await page.mouse.down();
+      await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+      await page.mouse.up();
+      await page.waitForTimeout(300);
+      assert.equal(calls.length, beforeCancel, "A canceled gesture must not issue a step on release");
       await page.mouse.down();
       await page.waitForFunction(([output, start]) => Number(output.textContent) >= start + 2,
         [await level.elementHandle(), initialVolume], { timeout: 5000 });

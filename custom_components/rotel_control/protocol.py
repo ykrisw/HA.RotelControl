@@ -7,7 +7,7 @@ import asyncio
 import logging
 import re
 from collections.abc import Callable
-from contextlib import suppress
+from contextlib import asynccontextmanager, suppress
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,6 +19,7 @@ CLOSE_TIMEOUT = 0.5
 POLL_INTERVAL = 10.0
 INITIAL_RETRY = 1.0
 MAX_RETRY = 30.0
+MAX_FRAME_SIZE = 4096
 FRAME_END = re.compile(rb"[$\n]")
 
 SOURCES = {
@@ -104,6 +105,7 @@ class _Session:
         self._on_update = on_update
         self._pending: tuple[str, asyncio.Future] | None = None
         self.ended = asyncio.Event()
+        self.volume_read_expired = False
 
     @classmethod
     async def connect(cls, host, port, on_update):
@@ -121,10 +123,12 @@ class _Session:
                 buffer.extend(chunk)
                 start = 0
                 for end in FRAME_END.finditer(buffer):
+                    if end.start() - start > MAX_FRAME_SIZE:
+                        raise CommunicationError
                     self._process_frame(buffer[start : end.start()])
                     start = end.end()
                 del buffer[:start]
-                if len(buffer) > 4096:
+                if len(buffer) > MAX_FRAME_SIZE:
                     raise CommunicationError
         except (OSError, CommunicationError):
             pass
@@ -193,6 +197,8 @@ class _Session:
                 raise CommunicationError
             return value
         except TimeoutError as err:
+            if key == "volume":
+                self.volume_read_expired = True
             raise ResponseTimeout from err
         finally:
             self._pending = None
@@ -205,9 +211,17 @@ async def probe(host: str, port: int) -> None:
     try:
         await session.query("power")
     finally:
-        await session.close()
-        listener.cancel()
+        await _close_session(session, listener)
+
+
+async def _close_session(session: _Session, listener: asyncio.Task) -> None:
+    # Discard buffered writes before yielding, including during cancellation.
+    session.abort()
+    listener.cancel()
+    try:
         await asyncio.gather(listener, return_exceptions=True)
+    finally:
+        await session.close()
 
 
 class RotelClient:
@@ -221,6 +235,7 @@ class RotelClient:
         self._session: _Session | None = None
         self._ready = False
         self._lock = asyncio.Lock()
+        self._control_pending = False
 
     @property
     def available(self) -> bool:
@@ -276,15 +291,12 @@ class RotelClient:
                     _LOGGER.info("ROTEL unavailable, retrying automatically")
                     outage_logged = True
             finally:
-                self._mark_unavailable()
                 self._session = None
-                if session is not None:
-                    session.abort()
-                if listener is not None:
-                    listener.cancel()
-                    await asyncio.gather(listener, return_exceptions=True)
-                if session is not None:
-                    await session.close()
+                try:
+                    self._mark_unavailable()
+                finally:
+                    if session is not None and listener is not None:
+                        await _close_session(session, listener)
             await asyncio.sleep(backoff)
             backoff = min(backoff * 2, MAX_RETRY)
 
@@ -303,7 +315,12 @@ class RotelClient:
             await session.query("power")
         for key in PLAYER_FIELDS:
             async with self._lock:
-                await self._optional_query(session, key)
+                if key != "volume":
+                    await self._optional_query(session, key)
+                elif self.state.get("power") is True:
+                    await self._read_volume(session)
+                elif not session.volume_read_expired:
+                    await self._optional_query(session, key)
         if full:
             for key, command in OTHER_FIELDS.items():
                 async with self._lock:
@@ -311,48 +328,89 @@ class RotelClient:
         if session.ended.is_set():
             raise CommunicationError
 
-    def _usable_session(self, observed: _Session | None) -> _Session:
-        if not self.available or observed is None or observed is not self._session:
+    @asynccontextmanager
+    async def _control_session(self):
+        """Accept one user intent at a time without queuing further commands."""
+        observed = self._session
+        if observed is None or not self.available or self._control_pending:
             raise CommunicationError
-        return observed
+        self._control_pending = True
+        try:
+            async with self._lock:
+                if not self.available or self._session is not observed:
+                    raise CommunicationError
+                yield observed
+        finally:
+            self._control_pending = False
 
     async def set_value(self, key, value, command) -> None:
         """Send a single absolute command and read back the affected field."""
-        observed = self._session if self.available else None
-        async with self._lock:
-            session = self._usable_session(observed)
-            if self.state.get(key) != value:
-                await self._apply(session, key, command, value)
+        async with self._control_session() as session:
+            if self.state.get(key) == value:
+                try:
+                    if await session.query(key) == value:
+                        return
+                except (asyncio.CancelledError, CommunicationError):
+                    session.abort()
+                    self._mark_unavailable()
+                    raise
+            await self._apply(session, key, command, value)
+
+    async def _read_volume(self, session: _Session) -> int:
+        # The protocol has no request IDs. A reply to an expired volume read
+        # could otherwise satisfy the next read on the same stream.
+        if session.volume_read_expired:
+            raise CommunicationError
+        volume = await session.query("volume")
+        if self.state.get("volume") != volume:
+            raise CommunicationError
+        return volume
+
+    async def _volume_when_on(self, session: _Session) -> int | None:
+        try:
+            if not await session.query("power"):
+                return None
+            return await self._read_volume(session)
+        except (asyncio.CancelledError, CommunicationError):
+            session.abort()
+            self._mark_unavailable()
+            raise
+
+    async def set_volume(self, level: int, maximum: int) -> None:
+        """Set an absolute level after verifying the device is on."""
+        if not 0 <= level <= maximum <= 96:
+            raise ValueError("ROTEL volume outside the configured range")
+        async with self._control_session() as session:
+            volume = await self._volume_when_on(session)
+            if volume is not None and volume != level:
+                await self._apply(session, "volume", f"vol_{level:02d}!", level)
 
     async def step_volume(self, step: int, maximum: int) -> None:
         """Resolve a one-unit step from the volume reported on this session."""
-        observed = self._session if self.available else None
-        async with self._lock:
-            session = self._usable_session(observed)
-            if self.state.get("power") is not True:
+        async with self._control_session() as session:
+            volume = await self._volume_when_on(session)
+            if volume is None:
                 return
-            try:
-                volume = await session.query("volume")
-            except CommunicationError:
-                session.abort()
-                self._mark_unavailable()
-                raise
             level = volume + step
             # Allow a decrease when a physical control has set volume above the cap.
-            if level >= 0 and (level <= maximum or step < 0):
+            if 0 <= level <= 96 and (level <= maximum or step < 0):
                 await self._apply(session, "volume", f"vol_{level:02d}!", level)
 
     async def _apply(self, session, key, command, expected) -> None:
         try:
             await session.write(command)
             value = await session.query(key)
+            if value != expected:
+                raise CommunicationError
             if key in ("power", "source"):
                 await self._optional_query(session, "freq")
+            if key == "power" and value and session.volume_read_expired:
+                # A standby timeout must not be carried into an active session.
+                session.abort()
+                self._mark_unavailable()
         except (asyncio.CancelledError, CommunicationError):
             # A command may already have taken effect. Abandon the session and
             # re-read state, with no automatic replay.
             session.abort()
             self._mark_unavailable()
             raise
-        if value != expected:
-            raise CommunicationError

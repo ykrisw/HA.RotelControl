@@ -4,6 +4,7 @@ import asyncio
 import importlib.util
 import logging
 import unittest
+import weakref
 from contextlib import suppress
 from pathlib import Path
 from unittest.mock import patch
@@ -99,9 +100,8 @@ class RotelProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_commands_volume_limit_zero_and_deduplication(self):
         self.start_client()
         await wait_for(lambda: self.client.available)
-        await asyncio.gather(
-            *(self.client.set_value("power", False, "power_off!") for _ in range(3))
-        )
+        await self.client.set_value("power", False, "power_off!")
+        await self.client.set_value("power", False, "power_off!")
         await self.client.set_value("power", True, "power_on!")
         await self.client.set_value("source", "PC-USB", "pcusb!")
         await self.client.set_value("source", "CD", "cd!")
@@ -180,12 +180,13 @@ class RotelProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_missing_optional_value_does_not_invent_volume_or_reuse_stale_state(
         self,
     ):
+        self.sim.values["power"] = "off"
         self.sim.ignored_queries.update({"freq", "speaker", "volume"})
         self.start_client()
         await wait_for(lambda: self.client.available)
         self.assertFalse({"freq", "speaker", "volume"} & self.client.state.keys())
-        with self.assertRaises(protocol.CommunicationError):
-            await self.client.step_volume(1, 40)
+        await self.client.step_volume(1, 40)
+        await self.client.set_volume(40, 40)
         self.assertFalse(any(c.endswith("!") for c in self.sim.received))
 
     async def test_stopping_blocks_new_connections_attempts(self):
@@ -197,3 +198,133 @@ class RotelProtocolTests(unittest.IsolatedAsyncioTestCase):
         count = len(self.sim.received)
         await asyncio.sleep(0.25)
         self.assertEqual(len(self.sim.received), count)
+
+    async def test_standby_timeout_cannot_supply_a_later_volume_step(self):
+        self.sim.values["power"] = "off"
+        self.sim.ignored_queries.add("volume")
+        self.start_client()
+        await wait_for(lambda: self.client.available)
+        old = self.client._session
+        self.assertTrue(old.volume_read_expired)
+
+        self.sim.values.update(power="on", volume="11")
+        self.sim.ignored_queries.clear()
+        for writer in self.sim.connections:
+            writer.write(b"power=on$volume=90$")
+        await wait_for(lambda: self.client.state.get("power") is True)
+        with self.assertRaises(protocol.CommunicationError):
+            await self.client.step_volume(1, 96)
+        await wait_for(
+            lambda: self.client.available and self.client._session is not old
+        )
+        self.assertEqual(self.client.state["volume"], 11)
+        self.assertFalse(any(command.endswith("!") for command in self.sim.received))
+
+    async def test_conflicting_volume_frames_fail_closed_before_a_write(self):
+        self.start_client()
+        await wait_for(lambda: self.client.available)
+        self.sim.ignored_queries.add("volume")
+        start = len(self.sim.received)
+        command = asyncio.create_task(self.client.step_volume(1, 96))
+        await wait_for(lambda: self.sim.received[start:] == ["power?", "volume?"])
+        self.sim.ignored_queries.clear()
+        for writer in self.sim.connections:
+            writer.write(b"volume=91$volume=12$")
+        with self.assertRaises(protocol.CommunicationError):
+            await command
+        self.assertFalse(any(command.endswith("!") for command in self.sim.received))
+
+    async def test_concurrent_volume_steps_do_not_accumulate(self):
+        self.start_client()
+        await wait_for(lambda: self.client.available)
+        outcomes = await asyncio.gather(
+            *(self.client.step_volume(1, 96) for _ in range(100)),
+            return_exceptions=True,
+        )
+        self.assertEqual(outcomes.count(None), 1)
+        self.assertTrue(
+            all(
+                outcome is None or isinstance(outcome, protocol.CommunicationError)
+                for outcome in outcomes
+            )
+        )
+        self.assertEqual([c for c in self.sim.received if c.endswith("!")], ["vol_01!"])
+
+    async def test_absolute_volume_boundaries_and_recovery_from_above_limit(self):
+        self.start_client()
+        await wait_for(lambda: self.client.available)
+        await self.client.set_volume(96, 96)
+        await self.client.step_volume(1, 96)
+        await self.client.step_volume(-1, 80)
+        with self.assertRaises(ValueError):
+            await self.client.set_volume(96, 80)
+        await self.client.set_volume(0, 80)
+        await self.client.step_volume(-1, 80)
+        self.assertEqual(
+            [c for c in self.sim.received if c.endswith("!")],
+            ["vol_96!", "vol_95!", "vol_00!"],
+        )
+
+    async def test_long_outage_retries_are_bounded_and_leave_no_reader_tasks(self):
+        self.sim.silent = True
+        baseline = set(asyncio.all_tasks())
+        sessions = []
+        connected_at = []
+        connect = protocol._Session.connect
+
+        async def track_connection(*args):
+            session = await connect(*args)
+            sessions.append(weakref.ref(session))
+            connected_at.append(asyncio.get_running_loop().time())
+            return session
+
+        with patch.object(protocol._Session, "connect", side_effect=track_connection):
+            self.start_client()
+            await wait_for(lambda: self.sim.received.count("power?") >= 8, timeout=5)
+            self.assertFalse(self.client.available)
+            self.assertEqual(self.sim.max_connections, 1)
+            steady_intervals = [
+                b - a for a, b in zip(connected_at[-4:], connected_at[-3:])
+            ]
+            self.assertTrue(
+                all(interval >= protocol.MAX_RETRY for interval in steady_intervals)
+            )
+
+            self.sim.values.update(volume="96", source="usb", speaker="a_b")
+            self.sim.silent = False
+            await wait_for(lambda: self.client.available)
+            self.assertEqual(self.client.state["volume"], 96)
+            self.assertEqual(self.client.state["source"], "USB")
+            self.assertEqual(self.client.state["speaker"], "a_b")
+            self.assertFalse(
+                any(command.endswith("!") for command in self.sim.received)
+            )
+            self.assertEqual(sum(ref() is not None for ref in sessions), 1)
+            await self.stop_client()
+            await wait_for(lambda: not self.sim.tasks)
+        self.assertTrue(all(ref() is None for ref in sessions))
+        self.assertEqual(set(asyncio.all_tasks()), baseline)
+
+    async def test_external_power_change_does_not_suppress_an_absolute_request(self):
+        self.start_client()
+        await wait_for(lambda: self.client.available)
+        self.sim.values["power"] = "off"
+        self.assertIs(self.client.state["power"], True)
+        await self.client.set_value("power", True, "power_on!")
+        self.assertEqual(
+            [c for c in self.sim.received if c.endswith("!")], ["power_on!"]
+        )
+        self.assertIs(self.client.state["power"], True)
+
+    async def test_complete_overlong_frame_ends_the_session(self):
+        self.start_client()
+        await wait_for(lambda: self.client.available)
+        old = self.client._session
+        # A 4097-byte complete frame must be rejected even when the last
+        # chunk contains its delimiter and would leave an empty buffer.
+        for writer in self.sim.connections:
+            writer.write(b"x" * (protocol.MAX_FRAME_SIZE + 1) + b"$")
+        await wait_for(old.ended.is_set)
+        await wait_for(
+            lambda: self.client.available and self.client._session is not old
+        )
