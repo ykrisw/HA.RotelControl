@@ -24,27 +24,26 @@ class RotelPanelModule(HomeAssistantView):
     name = "api:rotel_control:panel"
     requires_auth = False
 
+    def __init__(self, module: bytes) -> None:
+        self.module = module
+
     @callback
     def get(self, request):
         hass = request.app[KEY_HASS]
         if not hass.data[DOMAIN]:
             raise web.HTTPNotFound
-        # Bytes loaded during component setup, so package updates cannot cause
-        # frontend/backend version skew in the running HA process.
-        module = next(iter(hass.data[DOMAIN].values())).module
         return web.Response(
-            body=module,
+            body=self.module,
             content_type="application/javascript",
             headers={"Cache-Control": "no-store"},
         )
 
 
 class _Panel:
-    def __init__(self, hass, entry, settings, module) -> None:
+    def __init__(self, hass, entry, settings) -> None:
         self.hass = hass
         self.entry_id = entry.entry_id
         self.path = f"rotel-control-{entry.entry_id.lower()}"
-        self.module = module
         self._show_sidebar = settings[CONF_SHOW_SIDEBAR]
         self._panel = None
         self._entity_id = None
@@ -91,8 +90,11 @@ class _Panel:
 
 async def async_setup(hass, config) -> bool:
     """Register the module endpoint once per HA process."""
+    # Keep the module aligned with the running backend until HA restarts,
+    # even if Marketplace replaces files and an entry is reloaded.
+    module = await hass.async_add_executor_job(MODULE_FILE.read_bytes)
     hass.data[DOMAIN] = {}
-    hass.http.register_view(RotelPanelModule)
+    hass.http.register_view(RotelPanelModule(module))
     return True
 
 
@@ -101,8 +103,7 @@ async def async_setup_entry(hass, entry) -> bool:
     settings = DEFAULTS | entry.data | entry.options
     panel = None
     if settings[CONF_CREATE_PANEL]:
-        module = await hass.async_add_executor_job(MODULE_FILE.read_bytes)
-        panel = _Panel(hass, entry, settings, module)
+        panel = _Panel(hass, entry, settings)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     if panel is not None:

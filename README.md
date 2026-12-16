@@ -11,6 +11,8 @@ Panel obsługuje zasilanie, wybór źródła, głośność 0–96, wyciszenie i 
 częstotliwości cyfrowej. Model docelowy to RC‑1572MKII. Preview 1 sprawdzono
 z symulatorem.
 
+[Próba na fizycznym HA i powrót do starej integracji](docs/preview-1-migracja.md).
+
 ### Instalacja i ustawienia
 
 1. Gdy wersja Preview będzie dostępna w Marketplace, wybierz repozytorium
@@ -32,7 +34,8 @@ Plus i minus zmieniają głośność o jeden stopień. Po przytrzymaniu przycisk
 polecenie jest powtarzane co 250 ms, gdy poprzednie zostało obsłużone. Jeśli
 pokrętło urządzenia ustawiło głośność powyżej limitu, minus nadal ją obniża
 stopniowo, a plus nie zwiększa jej dalej. Polecenia ustawienia głośności
-powyżej limitu są odrzucane.
+powyżej limitu są odrzucane. Integracja przyjmuje jedno polecenie sterujące
+naraz i weryfikuje bieżący stan przed regulacją głośności.
 
 ### Aktualizacja i odinstalowanie
 
@@ -73,7 +76,8 @@ Plus and minus move the volume by one ROTEL unit. Holding either button
 repeats the action every 250 ms when the previous action has completed.
 If the hardware dial sets a volume above the configured cap, minus can
 still lower it by one unit and plus cannot raise it further. Absolute
-volume requests above the cap are rejected.
+volume requests above the cap are rejected. The integration accepts one
+control command at a time and verifies device state before adjusting volume.
 
 ### Upgrade and removal
 
