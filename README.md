@@ -1,6 +1,6 @@
 # HA.RotelControl 1.1.1
 
-Home Assistant Core 2026.12.2 · [Apache 2.0](LICENSE) · [Official release](https://github.com/ykrisw/HA.RotelControl/releases/tag/v1.1.1) · [Support](https://github.com/ykrisw/HA.RotelControl/issues)
+Home Assistant Core 2026.12.2 · [Apache 2.0](LICENSE) · [Official release](https://github.com/ykrisw/HA.RotelControl/releases/tag/1.1.1) · [Support](https://github.com/ykrisw/HA.RotelControl/issues)
 
 HA.RotelControl operates a ROTEL device on the local network over TCP.
 The panel, setup wizard, and options follow the Home Assistant interface
